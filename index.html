@@ -1,0 +1,3892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BloomCity Park — Дни рождения, пакеты и расписание</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f7fb;
+      --ink: #18181b;
+      --muted: #646470;
+      --berry: #c81d77;
+      --berry-dark: #a61460;
+      --berry-mid: #e03a8f;
+      --lilac: #8b7cf6;
+      --soft-lilac: #f4f1ff;
+      --soft-pink: #fdf2f8;
+      --soft-berry: #fce7f3;
+      --mascot-bg: #fff9f5;
+      --line: #e9e7f0;
+      --busy-bg: #fce7f3;
+      --busy-border: #f3b8d8;
+      --busy-ink: #9d174d;
+      --free-bg: #fdf2f8;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 12px 30px rgba(24, 24, 27, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-mascot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--berry);
+      background: var(--mascot-bg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--berry);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn.active {
+      background: var(--berry);
+      color: #fff;
+    }
+
+    .burger-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .mobile-lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--soft-pink);
+      margin-top: 4px;
+    }
+
+    .mobile-lang-row span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--berry);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      min-height: 46px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--berry-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill.soft {
+      background: var(--soft-berry);
+      color: var(--berry);
+    }
+
+    .btn-pill.soft:hover {
+      background: #f9d4e8;
+    }
+
+    .btn-pill.ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-pill.ghost:hover {
+      border-color: var(--berry);
+      color: var(--berry);
+    }
+
+    .wa-btn {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .wa-btn:hover {
+      background: #15803d;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, var(--soft-pink) 0%, var(--soft-lilac) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: #fff;
+      color: var(--berry);
+      border: 1px solid #f5d0e3;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+      max-width: 85%;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+      max-width: 78%;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-mascot-sticker {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      width: 128px;
+      height: 128px;
+      border-radius: 28px;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 10px 24px rgba(200, 29, 119, 0.18);
+      transform: rotate(4deg);
+      background: var(--mascot-bg);
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .hero-image-wrapper img.main-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 310px;
+    }
+
+    .floating-badge-mascot {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .floating-badge-mascot img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--mascot-bg);
+    }
+
+    .image-overlay-label {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(24, 24, 27, 0.78);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    section {
+      padding: 30px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.45rem, 3vw, 1.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    /* Attractions cards */
+    .attractions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .attr-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .attr-visual {
+      height: 210px;
+      overflow: hidden;
+      position: relative;
+      background: var(--surface);
+    }
+
+    .attr-visual img.zone-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-corner-bloom {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2.5px solid #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      background: var(--mascot-bg);
+    }
+
+    .attr-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .attr-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .attr-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    /* Rooms & Zones showcase */
+    .rooms-showcase {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .rooms-display-img {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 380px;
+      background: #fff;
+    }
+
+    .rooms-display-img img.room-main {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rooms-mascot-tip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      width: fit-content;
+      max-width: calc(100% - 24px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .rooms-mascot-tip img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--mascot-bg);
+      flex-shrink: 0;
+    }
+
+    .rooms-selector-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .room-selector-btn {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .room-selector-btn.active {
+      border-color: var(--berry);
+      background: var(--soft-pink);
+    }
+
+    .room-selector-btn img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .room-btn-text h4 {
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+
+    .room-btn-text p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Packages */
+    .mode-bar {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .mode-btn.active {
+      background: var(--berry);
+      color: #fff;
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .pkg-card {
+      position: relative;
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pkg-card.active {
+      border-color: var(--berry);
+      transform: translateY(-2px);
+    }
+
+    .pkg-bloom-badge {
+      position: absolute;
+      top: -16px;
+      right: 16px;
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2.5px solid #fff;
+      box-shadow: 0 6px 16px rgba(200, 29, 119, 0.18);
+      background: var(--mascot-bg);
+    }
+
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: 48px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft-berry);
+      color: var(--berry);
+    }
+
+    .pkg-price {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .pkg-strike {
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    .pkg-promo {
+      margin: 8px 0 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--berry-dark);
+      background: var(--soft-pink);
+      border: 1px solid #f5d0e3;
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .pkg-features {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.93rem;
+    }
+
+    .pkg-features li::before {
+      content: "• ";
+      color: var(--berry);
+      font-weight: 900;
+    }
+
+    /* Availability Calendar Section */
+    .calendar-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-free {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--berry);
+    }
+
+    .dot-busy {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--berry);
+    }
+
+    .days-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .day-tile {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .day-tile:hover {
+      border-color: var(--berry);
+    }
+
+    .day-tile.selected {
+      background: var(--berry);
+      border-color: var(--berry);
+      color: #fff;
+    }
+
+    .day-tile.selected .day-status {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .day-wk {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .day-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 2px 0;
+    }
+
+    .day-status {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--soft-berry);
+      color: var(--berry);
+    }
+
+    .day-tile.full-busy .day-status {
+      background: #fbcfe8;
+      color: var(--busy-ink);
+    }
+
+    .cal-detail-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cal-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cal-slot-card {
+      border: 1.5px solid var(--line);
+      background: var(--free-bg);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .cal-slot-card:hover:not(.is-busy) {
+      border-color: var(--berry);
+      transform: translateY(-1px);
+    }
+
+    .cal-slot-card.is-busy {
+      background: var(--busy-bg);
+      border-color: var(--busy-border);
+      cursor: default;
+    }
+
+    .cal-slot-time {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .cal-slot-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .slot-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slot-badge.free {
+      background: var(--berry);
+      color: #fff;
+    }
+
+    .slot-badge.busy {
+      background: #fff;
+      color: var(--busy-ink);
+      border: 1px solid var(--busy-border);
+    }
+
+    .cal-bloom-panel {
+      background: linear-gradient(135deg, var(--soft-lilac) 0%, var(--soft-pink) 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cal-bloom-panel img {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: var(--mascot-bg);
+      flex-shrink: 0;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* FAQ Section */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .faq-mascot-card {
+      background: linear-gradient(180deg, var(--soft-lilac) 0%, var(--soft-pink) 100%);
+      border: 1px solid #e2dbfb;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-mascot-card img {
+      width: 132px;
+      height: 132px;
+      border-radius: 30px;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 10px 24px rgba(200, 29, 119, 0.16);
+      background: var(--mascot-bg);
+      margin-bottom: 14px;
+    }
+
+    .faq-mascot-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .faq-mascot-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--berry);
+      box-shadow: var(--shadow);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--berry);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--berry);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* =========================================================
+       BOOM BALA STYLE STEP-BY-STEP BOOKING & PAYMENT MODAL
+       ========================================================= */
+    .quiz-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(24, 24, 27, 0.58);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .quiz-overlay.open {
+      display: flex;
+    }
+
+    .quiz-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(24, 24, 27, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+      animation: popUp 0.22s ease-out;
+    }
+
+    @keyframes popUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .quiz-header {
+      padding: 18px 22px 14px;
+      background: linear-gradient(135deg, var(--soft-lilac) 0%, var(--soft-pink) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-bloom-hint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-bloom-hint img {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: var(--mascot-bg);
+      flex-shrink: 0;
+    }
+
+    .quiz-step-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--berry);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .quiz-bloom-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .quiz-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-close:hover {
+      border-color: var(--berry);
+      color: var(--berry);
+    }
+
+    .quiz-progress-track {
+      height: 6px;
+      background: rgba(200, 29, 119, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--berry-mid), var(--berry));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-body {
+      padding: 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+    }
+
+    .quiz-step-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .quiz-step-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .q-pkg-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .q-pkg-option {
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s ease;
+      background: #fff;
+    }
+
+    .q-pkg-option.selected {
+      border-color: var(--berry);
+      background: var(--soft-pink);
+    }
+
+    .q-pkg-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .q-pkg-left img {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--mascot-bg);
+      flex-shrink: 0;
+    }
+
+    .q-pkg-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-pkg-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .q-pkg-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .q-pkg-price {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--berry);
+    }
+
+    .q-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .q-row-3 {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #dcd9e6;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fff;
+      min-height: 46px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--berry);
+    }
+
+    .q-day-status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--soft-pink);
+      border: 1.5px solid #f5d0e3;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--berry-dark);
+    }
+
+    .q-day-status-banner.is-full {
+      background: var(--busy-bg);
+      border-color: var(--busy-border);
+      color: var(--busy-ink);
+    }
+
+    .q-quick-days {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .q-quick-day-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      flex-shrink: 0;
+      min-width: 72px;
+    }
+
+    .q-quick-day-btn.selected {
+      background: var(--berry);
+      border-color: var(--berry);
+      color: #fff;
+    }
+
+    .q-quick-day-btn .qd-date {
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .q-quick-day-btn .qd-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.85;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .time-slot-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--free-bg);
+      font-weight: 800;
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .time-slot-btn .ts-state {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--berry);
+    }
+
+    .time-slot-btn.active {
+      border-color: var(--berry);
+      background: var(--berry);
+      color: #fff;
+    }
+
+    .time-slot-btn.active .ts-state {
+      color: #fff;
+    }
+
+    .time-slot-btn.is-busy {
+      background: var(--busy-bg);
+      border-color: var(--busy-border);
+      color: var(--busy-ink);
+      opacity: 0.82;
+      cursor: not-allowed;
+    }
+
+    .time-slot-btn.is-busy .ts-state {
+      color: var(--busy-ink);
+    }
+
+    .stepper-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-circle:hover {
+      border-color: var(--berry);
+      color: var(--berry);
+    }
+
+    .stepper-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .addons {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .addon-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .addon-left input {
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      flex-shrink: 0;
+    }
+
+    .addon-price {
+      white-space: nowrap;
+      font-weight: 800;
+      color: var(--berry);
+    }
+
+    .pay-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pay-method-btn {
+      border: 2px solid var(--line);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .pay-method-btn.active {
+      border-color: var(--berry);
+      background: var(--soft-pink);
+      color: var(--berry);
+    }
+
+    .kaspi-code-box {
+      background: linear-gradient(135deg, var(--soft-pink) 0%, var(--soft-lilac) 100%);
+      border: 1.5px solid #f3b8d8;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .kaspi-code-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kaspi-code-value {
+      display: inline-block;
+      background: #fff;
+      color: var(--berry);
+      border: 1.5px solid var(--berry);
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .kaspi-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kaspi-detail-item {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #f3b8d8;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kaspi-detail-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .kaspi-detail-val {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .wa-action-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.92rem;
+    }
+
+    .calc-deposit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      margin-top: 4px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--berry);
+    }
+
+    .calc-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .quiz-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-total-preview {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-total-preview span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .quiz-total-preview strong {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--berry);
+    }
+
+    .quiz-nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Mobile sticky summary bar */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 24px rgba(24, 24, 27, 0.08);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-sticky-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-sticky-info span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mobile-sticky-info strong {
+      font-size: 1.15rem;
+      color: var(--berry);
+      font-weight: 900;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--line);
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--berry);
+      background: var(--mascot-bg);
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links {
+        display: none;
+      }
+
+      .burger-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .attractions-grid,
+      .rooms-showcase,
+      .pkg-grid,
+      .cal-detail-grid,
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .days-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .hero h1,
+      .hero p {
+        max-width: 100%;
+      }
+
+      .hero-mascot-sticker {
+        position: static;
+        width: 96px;
+        height: 96px;
+        margin-top: 18px;
+        transform: none;
+      }
+
+      .rooms-display-img {
+        height: 260px;
+      }
+
+      .mobile-sticky-bar {
+        display: flex;
+      }
+
+      footer {
+        padding-bottom: 92px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .nav-lang-switch {
+        display: none;
+      }
+
+      .nav-book-btn {
+        padding: 9px 14px;
+        font-size: 0.85rem;
+        min-height: 40px;
+      }
+
+      .hero-banner,
+      .calendar-box {
+        padding: 18px;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .hero-cta .btn-pill {
+        width: 100%;
+      }
+
+      .hero-image-wrapper img.main-photo {
+        min-height: 230px;
+      }
+
+      .mode-bar {
+        width: 100%;
+      }
+
+      .mode-btn {
+        flex: 1;
+        text-align: center;
+      }
+
+      .pkg-grid {
+        gap: 26px;
+      }
+
+      .days-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cal-slots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rooms-showcase {
+        padding: 14px;
+      }
+
+      .rooms-display-img {
+        height: 220px;
+      }
+
+      .rooms-mascot-tip {
+        font-size: 0.74rem;
+        padding: 5px 10px 5px 5px;
+      }
+
+      .faq-mascot-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 16px;
+      }
+
+      .faq-mascot-card img {
+        width: 96px;
+        height: 96px;
+      }
+
+      .quiz-overlay {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .quiz-modal {
+        border-radius: 26px 26px 0 0;
+        max-height: 94vh;
+      }
+
+      .q-row-2,
+      .q-row-3,
+      .pay-methods-grid,
+      .kaspi-details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quiz-footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+
+      .quiz-nav-btns {
+        width: 100%;
+      }
+
+      .quiz-nav-btns .btn-pill {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="#" class="brand">
+          <img src="Bloom4.jpeg" alt="Bloom — символ BloomCity Park" class="brand-mascot" data-i18n-alt="brandMascotAlt" />
+          <span>BloomCity Park</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#zones" data-i18n="navZones">Аттракционы</a>
+          <a href="#rooms" data-i18n="navRooms">Комнаты и зоны</a>
+          <a href="#packages" data-i18n="navPackages">Пакеты</a>
+          <a href="#calendar" data-i18n="navCalendar">Календарь</a>
+          <a href="#faq" data-i18n="navFaq">Частые вопросы</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch nav-lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')">РУ</button>
+            <button type="button" class="lang-btn" data-lang="kk" onclick="setLanguage('kk')">ҚАЗ</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          </div>
+
+          <button type="button" class="btn-pill nav-book-btn" data-i18n="bookBtn" onclick="openBookingQuiz()">
+            Забронировать
+          </button>
+
+          <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-drawer" id="mobileDrawer">
+        <a href="#zones" data-i18n="navZones" onclick="closeMobileMenu()">Аттракционы</a>
+        <a href="#rooms" data-i18n="navRoomsFull" onclick="closeMobileMenu()">Комнаты и банкетные зоны</a>
+        <a href="#packages" data-i18n="navPackagesFull" onclick="closeMobileMenu()">Пакеты дня рождения</a>
+        <a href="#calendar" data-i18n="navCalendarFull" onclick="closeMobileMenu()">Календарь занятости</a>
+        <a href="#faq" data-i18n="navFaq" onclick="closeMobileMenu()">Частые вопросы</a>
+        <div class="mobile-lang-row">
+          <span data-i18n="langLabel">Язык сайта:</span>
+          <div class="lang-switch" role="group" aria-label="Mobile language switcher">
+            <button type="button" class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')">РУ</button>
+            <button type="button" class="lang-btn" data-lang="kk" onclick="setLanguage('kk')">ҚАЗ</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-banner">
+        <span class="kicker" data-i18n="heroKicker">BloomCity Park · Дни рождения и праздники</span>
+        <h1 data-i18n="heroTitle">Праздник в BloomCity Park с расчётом 20% предоплаты</h1>
+        <p data-i18n="heroDesc">
+          Нажмите «Забронировать» — укажите данные именинника и родителя, выберите способ оплаты,
+          посмотрите занятость дня и получите индивидуальный код для оплаты на Kaspi Gold.
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn-pill" data-i18n="bookBtn" onclick="openBookingQuiz()">
+            Забронировать
+          </button>
+          <a href="#calendar" class="btn-pill ghost" data-i18n="heroScheduleBtn">Посмотреть занятость</a>
+        </div>
+        <img src="Bloom4.jpeg" alt="Bloom приветствует гостей BloomCity Park" class="hero-mascot-sticker" />
+      </div>
+
+      <div class="hero-image-wrapper">
+        <img src="Image2.jpeg" alt="Двухуровневый лабиринт и зона отдыха BloomCity Park" class="main-photo" />
+        <div class="floating-badge-mascot">
+          <img src="Bloom1.jpeg" alt="Bloom" />
+          <span data-i18n="heroBadge">Bloom приглашает в BloomCity Park!</span>
+        </div>
+        <span class="image-overlay-label" data-i18n="heroOverlay">Игровой комплекс и зона отдыха</span>
+      </div>
+    </section>
+
+    <!-- Attractions / Zones -->
+    <section id="zones">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-i18n="zonesTitle">Популярные зоны праздника</h2>
+          <p class="sec-sub" data-i18n="zonesSub">Активные развлечения, которые можно включить в сценарий дня рождения.</p>
+        </div>
+      </div>
+
+      <div class="attractions-grid" id="attractionsGrid"></div>
+    </section>
+
+    <!-- Rooms & Zones showcase -->
+    <section id="rooms">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-i18n="roomsTitle">Локации и банкетные зоны</h2>
+          <p class="sec-sub" data-i18n="roomsSub">Нажмите на любую зону, чтобы рассмотреть её подробнее.</p>
+        </div>
+      </div>
+
+      <div class="rooms-showcase">
+        <div class="rooms-display-img">
+          <img src="image5.jpeg" alt="Банкетная зона и столики" id="roomMainImage" class="room-main" />
+          <div class="rooms-mascot-tip">
+            <img src="Bloom3.jpeg" alt="Bloom подсказывает" id="roomMascotBadge" />
+            <span id="roomMascotSpeech">Здесь накрываем праздничный стол и выносим торт!</span>
+          </div>
+          <span class="image-overlay-label" id="roomImageLabel">Банкетная зона и столики</span>
+        </div>
+
+        <div class="rooms-selector-panel" id="roomsSelectorPanel"></div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-i18n="pkgTitle">Пакеты дня рождения</h2>
+          <p class="sec-sub" data-i18n="pkgSub">Выберите подходящий пакет — откроется пошаговый подбор, как в Boom Bala.</p>
+        </div>
+        <div class="mode-bar" role="group" aria-label="День недели">
+          <button type="button" class="mode-btn active" id="modeWeekend" data-i18n="weekendBtn" onclick="setDayMode('weekend')">
+            Выходные
+          </button>
+          <button type="button" class="mode-btn" id="modeWeekday" data-i18n="weekdayBtn" onclick="setDayMode('weekday')">
+            Будни (−30%)
+          </button>
+        </div>
+      </div>
+
+      <div class="pkg-grid" id="pkgGrid"></div>
+    </section>
+
+    <!-- Availability Calendar Section -->
+    <section id="calendar">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-i18n="calTitle">Календарь занятых дней и времени</h2>
+          <p class="sec-sub" data-i18n="calSub">Выберите день, чтобы посмотреть занятые и свободные слоты. Нажмите на свободное время — сразу откроется подбор пакета.</p>
+        </div>
+        <div class="cal-legend">
+          <span class="cal-legend-item"><span class="dot-free"></span> <span data-i18n="legendFree">Свободно</span></span>
+          <span class="cal-legend-item"><span class="dot-busy"></span> <span data-i18n="legendBusy">Занято</span></span>
+        </div>
+      </div>
+
+      <div class="calendar-box">
+        <div class="days-strip" id="daysStrip"></div>
+
+        <div class="cal-detail-grid">
+          <div>
+            <strong id="calSelectedTitle">Расписание на выбранный день</strong>
+            <p class="small-note" id="calSelectedSubtitle">Слоты на весь день: 11:00, 14:00, 17:00 и 19:30.</p>
+            <div class="cal-slots-grid" id="calSlotsGrid"></div>
+          </div>
+
+          <div class="cal-bloom-panel">
+            <img src="Bloom3.jpeg" alt="Bloom подсказывает свободное время" />
+            <div>
+              <strong style="font-size: 0.98rem;" data-i18n="bloomTipTitle">Подсказка от Bloom</strong>
+              <p class="small-note" id="calBloomHint" style="margin-top: 4px;">
+                Нажмите на любой свободный слот, чтобы подобрать пакет и рассчитать 20% предоплату на это время.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-i18n="faqTitle">Частые вопросы</h2>
+          <p class="sec-sub" data-i18n="faqSub">Всё, что важно знать родителям перед праздником в BloomCity Park.</p>
+        </div>
+      </div>
+
+      <div class="faq-layout">
+        <aside class="faq-mascot-card">
+          <img src="Bloom3.jpeg" alt="Bloom отвечает на вопросы" />
+          <h3 data-i18n="faqCardTitle">Остались вопросы?</h3>
+          <p data-i18n="faqCardDesc">
+            Bloom собрала ответы на самые частые вопросы про предоплату 20%, Kaspi Gold, скидки и гостей.
+          </p>
+          <button type="button" class="btn-pill" style="width: 100%;" data-i18n="bookBtn" onclick="openBookingQuiz()">
+            Забронировать
+          </button>
+        </aside>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar">
+    <div class="mobile-sticky-info">
+      <span id="mStickyLabel">Предоплата 20% · MEDI</span>
+      <strong id="mStickyTotal">13 800 ₸</strong>
+    </div>
+    <button type="button" class="btn-pill" style="padding: 10px 18px; min-height: 42px;" data-i18n="bookBtn" onclick="openBookingQuiz()">
+      Забронировать
+    </button>
+  </div>
+
+  <!-- =========================================================
+       BOOM BALA STYLE STEP-BY-STEP CALCULATOR MODAL
+       ========================================================= -->
+  <div class="quiz-overlay" id="quizOverlay" onclick="handleOverlayClick(event)">
+    <div class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quizStepTitle">
+      <!-- Modal Header -->
+      <div class="quiz-header">
+        <div class="quiz-top-row">
+          <div class="quiz-bloom-hint">
+            <img src="Bloom4.jpeg" alt="Bloom помощница" id="quizBloomAvatar" />
+            <div>
+              <div class="quiz-step-badge" id="quizStepBadge">Шаг 1 из 4</div>
+              <div class="quiz-bloom-text" id="quizBloomSpeech">Bloom поможет выбрать идеальный пакет!</div>
+            </div>
+          </div>
+          <button type="button" class="quiz-close" aria-label="Закрыть окно" onclick="closeBookingQuiz()">
+            ✕
+          </button>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="quiz-body">
+        <!-- STEP 1: Package & Day Mode -->
+        <div class="quiz-step active" id="qStep1">
+          <h3 class="quiz-step-title" id="quizStepTitle" data-i18n="step1Title">1. Выберите пакет и день недели</h3>
+          <p class="quiz-step-desc" data-i18n="step1Desc">В будние дни действует скидка 30% на любой пакет BloomCity Park.</p>
+
+          <div class="mode-bar" style="width: 100%; display: flex;">
+            <button type="button" class="mode-btn active" style="flex: 1;" id="qModeWeekend" data-i18n="weekendBtn" onclick="setDayMode('weekend')">
+              Выходные
+            </button>
+            <button type="button" class="mode-btn" style="flex: 1;" id="qModeWeekday" data-i18n="weekdayBtn" onclick="setDayMode('weekday')">
+              Будни (−30%)
+            </button>
+          </div>
+
+          <div class="q-pkg-list" id="quizPkgList"></div>
+        </div>
+
+        <!-- STEP 2: Date, Time & Guests -->
+        <div class="quiz-step" id="qStep2">
+          <h3 class="quiz-step-title" data-i18n="step2Title">2. Дата, занятость дня и гости</h3>
+          <p class="quiz-step-desc" data-i18n="step2Desc">Сразу видно, занят ли выбранный день и какие слоты свободны.</p>
+
+          <div class="q-quick-days" id="qQuickDays"></div>
+
+          <div class="q-day-status-banner" id="qDayStatusBanner">
+            <span id="qDayOccupancyText">Проверяем занятость выбранного дня...</span>
+            <span id="qDayTariffBadge">Выходной день</span>
+          </div>
+
+          <div class="q-row-2">
+            <div class="field">
+              <label for="qDateInput" data-i18n="dateLabel">Дата праздника</label>
+              <input type="date" id="qDateInput" required />
+            </div>
+            <div class="field">
+              <label data-i18n="dayStatusLabel">Статус дня</label>
+              <input type="text" id="qDayBadgeInput" readonly style="background: var(--surface); font-weight: 700; color: var(--berry);" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 16px;">
+            <label data-i18n="timeLabel">Время начала (занятые слоты недоступны)</label>
+            <div class="time-slots" id="timeSlots">
+              <button type="button" class="time-slot-btn" data-time="11:00" onclick="selectTimeSlot(this, '11:00')">
+                <span>11:00</span>
+                <span class="ts-state">Свободно</span>
+              </button>
+              <button type="button" class="time-slot-btn active" data-time="14:00" onclick="selectTimeSlot(this, '14:00')">
+                <span>14:00</span>
+                <span class="ts-state">Свободно</span>
+              </button>
+              <button type="button" class="time-slot-btn" data-time="17:00" onclick="selectTimeSlot(this, '17:00')">
+                <span>17:00</span>
+                <span class="ts-state">Свободно</span>
+              </button>
+              <button type="button" class="time-slot-btn" data-time="19:30" onclick="selectTimeSlot(this, '19:30')">
+                <span>19:30</span>
+                <span class="ts-state">Свободно</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stepper-card">
+            <div>
+              <strong data-i18n="kidsCountLabel">Количество детей (с именинником)</strong>
+              <p class="small-note" id="qKidsHint">В пакет включено 8 детей. Свыше — скидка 20%.</p>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-circle" onclick="changeKidsCount(-1)">−</button>
+              <span class="stepper-val" id="qKidsCount">8</span>
+              <button type="button" class="step-circle" onclick="changeKidsCount(1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Child & Parent Details + Addons -->
+        <div class="quiz-step" id="qStep3">
+          <h3 class="quiz-step-title" data-i18n="step3Title">3. Данные именинника, родителя и опции</h3>
+          <p class="quiz-step-desc" data-i18n="step3Desc">Укажите имя и год рождения именинника, номер родителя и дополнительные опции.</p>
+
+          <div class="q-row-3">
+            <div class="field">
+              <label for="qChildNameInput" data-i18n="childNameLabel">Имя именинника *</label>
+              <input type="text" id="qChildNameInput" data-i18n-placeholder="childNamePh" placeholder="Например: Амина" oninput="calculate()" />
+            </div>
+            <div class="field">
+              <label for="qChildYearInput" data-i18n="childYearLabel">Год рождения *</label>
+              <input type="number" id="qChildYearInput" min="2008" max="2026" placeholder="2019" oninput="calculate()" />
+            </div>
+            <div class="field">
+              <label for="qParentPhoneInput" data-i18n="parentPhoneLabel">Номер родителя *</label>
+              <input type="tel" id="qParentPhoneInput" inputmode="tel" placeholder="+7 (777) 000-00-00" oninput="calculate()" />
+            </div>
+          </div>
+
+          <div class="addons">
+            <label class="addon-item">
+              <span class="addon-left">
+                <input type="checkbox" id="qAddonPizza" data-price="6500" onchange="calculate()" />
+                <span data-i18n="addonPizza">Праздничные пиццы для стола (+2 шт.)</span>
+              </span>
+              <span class="addon-price">+6 500 ₸</span>
+            </label>
+
+            <label class="addon-item">
+              <span class="addon-left">
+                <input type="checkbox" id="qAddonAnimator" data-price="18000" onchange="calculate()" />
+                <span data-i18n="addonAnimator">Аниматор + тематический квест</span>
+              </span>
+              <span class="addon-price">+18 000 ₸</span>
+            </label>
+
+            <label class="addon-item">
+              <span class="addon-left">
+                <input type="checkbox" id="qAddonAdults" data-price="5000" onchange="calculate()" />
+                <span data-i18n="addonAdults">Сопровождающие взрослые сверх включённых (до 5 чел.)</span>
+              </span>
+              <span class="addon-price">+5 000 ₸</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="qCommentInput" data-i18n="commentLabel">Выбранные зоны и пожелания</label>
+            <textarea id="qCommentInput" rows="2" data-i18n-placeholder="commentPh" placeholder="Например: поролоновая яма, мини-автодром, вынос торта..."></textarea>
+          </div>
+        </div>
+
+        <!-- STEP 4: Payment Method, 20% Deposit, Kaspi Gold Requisites & WhatsApp -->
+        <div class="quiz-step" id="qStep4">
+          <h3 class="quiz-step-title" data-i18n="step4Title">4. Оплата брони (20%) и код Kaspi Gold</h3>
+          <p class="quiz-step-desc" data-i18n="step4Desc">Выберите способ оплаты. Для закрепления брони вносится 20% от общей суммы.</p>
+
+          <div class="pay-methods-grid" role="group" aria-label="Способ оплаты">
+            <button type="button" class="pay-method-btn active" id="payKaspi" data-i18n="payKaspi" onclick="selectPaymentMethod('kaspi')">
+              Kaspi Gold / QR
+            </button>
+            <button type="button" class="pay-method-btn" id="payCard" data-i18n="payCard" onclick="selectPaymentMethod('card')">
+              Банковская карта
+            </button>
+            <button type="button" class="pay-method-btn" id="payCash" data-i18n="payCash" onclick="selectPaymentMethod('cash')">
+              Наличные в парке
+            </button>
+          </div>
+
+          <div class="kaspi-code-box">
+            <div class="kaspi-code-top">
+              <div>
+                <strong style="font-size: 0.95rem;" data-i18n="reqTitle">Реквизиты и код для оплаты 20% предоплаты:</strong>
+                <p class="small-note" id="payMethodInstruction" style="margin-top: 2px;">
+                  Переведите 20% предоплаты на Kaspi Gold и укажите индивидуальный код в комментарии к переводу.
+                </p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="kaspi-code-value" id="individualBookingCode">BC-4829</span>
+                <button type="button" class="btn-pill soft" id="copyCodeBtn" style="padding: 8px 12px; min-height: 38px; font-size: 0.82rem;" data-i18n="copyBtn" onclick="copyBookingCode(this)">
+                  Копировать
+                </button>
+                <button type="button" class="btn-pill soft" style="padding: 8px 12px; min-height: 38px; font-size: 0.82rem;" data-i18n="newCodeBtn" onclick="regenerateBookingCode()">
+                  Новый код
+                </button>
+              </div>
+            </div>
+
+            <div class="kaspi-details-grid" id="kaspiRequisitesBlock">
+              <div class="kaspi-detail-item">
+                <span class="kaspi-detail-label" data-i18n="kaspiRecipientLabel">Получатель Kaspi Gold</span>
+                <span class="kaspi-detail-val" id="kaspiRecipientText">—</span>
+              </div>
+              <div class="kaspi-detail-item">
+                <span class="kaspi-detail-label" data-i18n="kaspiPhoneLabel">Номер телефона / счёта</span>
+                <span class="kaspi-detail-val" id="kaspiPhoneText">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-box">
+            <div class="calc-row">
+              <span data-i18n="rGuestLabel">Именинник и родитель</span>
+              <strong id="rGuestContactSummary">Не указаны</strong>
+            </div>
+            <div class="calc-row">
+              <span data-i18n="rPkgLabel">Пакет и тариф</span>
+              <strong id="rPkgSummary">MEDI · Выходные</strong>
+            </div>
+            <div class="calc-row">
+              <span data-i18n="rDateLabel">Дата, занятость и время</span>
+              <strong id="rDateTimeSummary">—</strong>
+            </div>
+            <div class="calc-row">
+              <span data-i18n="rSubLabel">База + доп. дети + опции</span>
+              <span id="rSubtotalPrice">0 ₸</span>
+            </div>
+            <div class="calc-deposit-row">
+              <span data-i18n="rDepLabel">К оплате за бронь сейчас (20%):</span>
+              <span id="rDepositPrice">0 ₸</span>
+            </div>
+            <div class="calc-row">
+              <span data-i18n="rRemLabel">Остаток в день праздника (80%)</span>
+              <span id="rRemainderPrice">0 ₸</span>
+            </div>
+            <div class="calc-total">
+              <span data-i18n="rTotLabel">Общая сумма праздника:</span>
+              <span id="rTotalPrice">0 ₸</span>
+            </div>
+            <p class="small-note" id="rBenefitNote"></p>
+          </div>
+
+          <div class="wa-action-box">
+            <div>
+              <strong style="font-size: 0.94rem;" data-i18n="waTitle">Отправить чек и уточнить детали</strong>
+              <p class="small-note" style="margin-top: 2px;" data-i18n="waDesc">
+                Откроется чат с менеджером (+7 777 200-98-17) — в сообщение уже подставятся код брони, дата и сумма 20%.
+              </p>
+            </div>
+            <a
+              id="whatsappManagerLink"
+              href="https://wa.me/77772009817"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill wa-btn"
+              data-i18n="waBtn"
+            >
+              Перейти в WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="quiz-footer" id="quizFooter">
+        <div class="quiz-total-preview">
+          <span id="qFooterSub">Предоплата 20% · MEDI</span>
+          <strong id="qFooterTotal">13 800 ₸</strong>
+        </div>
+        <div class="quiz-nav-btns">
+          <button type="button" class="btn-pill ghost" id="qBackBtn" data-i18n="backBtn" onclick="prevQuizStep()">
+            Назад
+          </button>
+          <button type="button" class="btn-pill" id="qNextBtn" onclick="nextQuizStep()">
+            Далее →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <img src="Bloom2.jpeg" alt="Bloom отдыхает после праздника в BloomCity Park" />
+    <span data-i18n="footerText">BloomCity Park · Талисман бренда Bloom · Интерактивный макет дня рождения</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      ru: {
+        pageTitle: "BloomCity Park — Дни рождения, пакеты и расписание",
+        navZones: "Аттракционы",
+        navRooms: "Комнаты и зоны",
+        navRoomsFull: "Комнаты и банкетные зоны",
+        navPackages: "Пакеты",
+        navPackagesFull: "Пакеты дня рождения",
+        navCalendar: "Календарь",
+        navCalendarFull: "Календарь занятости",
+        navFaq: "Частые вопросы",
+        langLabel: "Язык сайта:",
+        bookBtn: "Забронировать",
+        heroKicker: "BloomCity Park · Дни рождения и праздники",
+        heroTitle: "Праздник в BloomCity Park с расчётом 20% предоплаты",
+        heroDesc: "Нажмите «Забронировать» — укажите данные именинника и родителя, выберите способ оплаты, посмотрите занятость дня и получите индивидуальный код для оплаты на Kaspi Gold.",
+        heroScheduleBtn: "Посмотреть занятость",
+        heroBadge: "Bloom приглашает в BloomCity Park!",
+        heroOverlay: "Игровой комплекс и зона отдыха",
+        zonesTitle: "Популярные зоны праздника",
+        zonesSub: "Активные развлечения, которые можно включить в сценарий дня рождения.",
+        zoneBtn: "Забронировать с этой зоной",
+        roomsTitle: "Локации и банкетные зоны",
+        roomsSub: "Нажмите на любую зону, чтобы рассмотреть её подробнее.",
+        pkgTitle: "Пакеты дня рождения",
+        pkgSub: "Выберите подходящий пакет — откроется пошаговый подбор, как в Boom Bala.",
+        weekendBtn: "Выходные",
+        weekdayBtn: "Будни (−30%)",
+        pkgBookPrefix: "Забронировать",
+        pkgUpToKids: "До {n} детей",
+        pkgExtraKidShort: "Доп. ребёнок {price}",
+        pkgWeekdayLine: "В будни (−30%): {price} · Доп. ребёнок: {kid}",
+        calTitle: "Календарь занятых дней и времени",
+        calSub: "Выберите день, чтобы посмотреть занятые и свободные слоты. Нажмите на свободное время — сразу откроется подбор пакета.",
+        legendFree: "Свободно",
+        legendBusy: "Занято",
+        calSelectedTitle: "Расписание на {date}",
+        calSelectedSubFree: "Свободно слотов: {free} из {total}. Нажмите на свободное время для расчёта.",
+        calSelectedSubFull: "На этот день все основные слоты заняты — выберите соседний день.",
+        bloomTipTitle: "Подсказка от Bloom",
+        calBloomFree: "Bloom подсказывает: на выбранную дату ещё есть свободные окна ({free}). Нажмите на любое из них!",
+        calBloomFull: "Все окна на этот день уже заняты — Bloom поможет подобрать другое удобное время.",
+        slotFreeLabel: "Свободно для праздника",
+        slotBusyDefault: "Забронировано",
+        slotBusyPkg: "Бронь · пакет {pkg}",
+        slotBadgeFree: "Выбрать",
+        slotBadgeBusy: "Занято",
+        dayFullBusy: "Всё занято",
+        dayPartialBusy: "Занято {busy}/{total}",
+        dayFreeCount: "{free} своб.",
+        faqTitle: "Частые вопросы",
+        faqSub: "Всё, что важно знать родителям перед праздником в BloomCity Park.",
+        faqCardTitle: "Остались вопросы?",
+        faqCardDesc: "Bloom собрала ответы на самые частые вопросы про предоплату 20%, Kaspi Gold, скидки и гостей.",
+        footerText: "BloomCity Park · Талисман бренда Bloom · Интерактивный макет дня рождения",
+        step1Title: "1. Выберите пакет и день недели",
+        step1Desc: "В будние дни действует скидка 30% на любой пакет BloomCity Park.",
+        step2Title: "2. Дата, занятость дня и гости",
+        step2Desc: "Сразу видно, занят ли выбранный день и какие слоты свободны.",
+        dateLabel: "Дата праздника",
+        dayStatusLabel: "Статус дня",
+        timeLabel: "Время начала (занятые слоты недоступны)",
+        slotStateFree: "Свободно",
+        slotStateBusy: "Занято",
+        kidsCountLabel: "Количество детей (с именинником)",
+        kidsHint: "В пакет {pkg} входит {n} детей. Свыше — {price} (−20%).",
+        step3Title: "3. Данные именинника, родителя и опции",
+        step3Desc: "Укажите имя и год рождения именинника, номер родителя и дополнительные опции.",
+        childNameLabel: "Имя именинника *",
+        childNamePh: "Например: Амина",
+        childYearLabel: "Год рождения *",
+        parentPhoneLabel: "Номер родителя *",
+        addonPizza: "Праздничные пиццы для стола (+2 шт.)",
+        addonAnimator: "Аниматор + тематический квест",
+        addonAdults: "Сопровождающие взрослые сверх включённых (до 5 чел.)",
+        commentLabel: "Выбранные зоны и пожелания",
+        commentPh: "Например: поролоновая яма, мини-автодром, вынос торта...",
+        step4Title: "4. Оплата брони (20%) и код Kaspi Gold",
+        step4Desc: "Выберите способ оплаты. Для закрепления брони вносится 20% от общей суммы.",
+        payKaspi: "Kaspi Gold / QR",
+        payCard: "Банковская карта",
+        payCash: "Наличные в парке",
+        reqTitle: "Реквизиты и код для оплаты 20% предоплаты:",
+        instKaspi: "Переведите 20% предоплаты на Kaspi Gold и укажите индивидуальный код в комментарии к переводу.",
+        instCard: "Укажите этот код при оплате 20% предоплаты картой — он привяжет платёж к вашей дате и времени.",
+        instCash: "Назовите этот код в парке при внесении 20% предоплаты наличными или при оплате на Kaspi Gold.",
+        copyBtn: "Копировать",
+        copiedBtn: "Скопировано",
+        newCodeBtn: "Новый код",
+        kaspiRecipientLabel: "Получатель Kaspi Gold",
+        kaspiPhoneLabel: "Номер телефона / счёта",
+        rGuestLabel: "Именинник и родитель",
+        rPkgLabel: "Пакет и тариф",
+        rDateLabel: "Дата, занятость и время",
+        rSubLabel: "База + доп. дети + опции",
+        rDepLabel: "К оплате за бронь сейчас (20%):",
+        rRemLabel: "Остаток в день праздника (80%)",
+        rTotLabel: "Общая сумма праздника:",
+        waTitle: "Отправить чек и уточнить детали",
+        waDesc: "Откроется чат с менеджером (+7 777 200-98-17) — в сообщение уже подставятся код брони, дата и сумма 20%.",
+        waBtn: "Перейти в WhatsApp",
+        backBtn: "Назад",
+        nextBtn: "Далее →",
+        doneBtn: "Готово",
+        prepaymentShort: "Предоплата 20% · {pkg}",
+        dayStatusFullBanner: "Этот день полностью занят — выберите другую дату",
+        dayStatusFullBadge: "День полностью занят",
+        dayStatusPartialBanner: "День частично занят ({busy}/{total} слотов занято) · Свободно: {slots}",
+        dayStatusPartialBadge: "Частично занят ({busy}/{total})",
+        dayStatusFreeBanner: "День свободен — все слоты доступны для выбора",
+        dayStatusFreeBadge: "День свободен",
+        guestNameMissing: "Имя не указано",
+        phoneMissing: "не указан",
+        childAgeFmt: "{name} ({year} г., {age} лет)",
+        childYearFmt: "{name} ({year} г.)",
+        phoneFmt: "Тел.: {phone}",
+        dateFullFmt: "{date} · День полностью занят",
+        dateSlotFmt: "{date} в {time} · {status}",
+        benefitLine: "Код брони: {code} · Получатель: {recipient}",
+        benefitSaved: " · Экономия по скидкам: {saved}",
+        stepMeta: {
+          1: { badge: "Шаг 1 из 4", speech: "Bloom поможет выбрать идеальный пакет!" },
+          2: { badge: "Шаг 2 из 4", speech: "Сразу проверим, занят день или есть свободные слоты" },
+          3: { badge: "Шаг 3 из 4", speech: "Укажите данные именинника, родителя и нужные опции" },
+          4: { badge: "Шаг 4 из 4", speech: "20% предоплата за бронь и индивидуальный код Kaspi Gold" }
+        },
+        pkgTags: { mini: "Базовый", medi: "Популярный", maxi: "Максимум" },
+        pkgFeatures: {
+          mini: [
+            "Вход для 6 детей (именинник + 5 гостей)",
+            "Банкетная зона и сервировка",
+            "Скидка 20% на детей сверх пакета",
+            "Купон −20% на следующее посещение"
+          ],
+          medi: [
+            "Вход для 8 детей (именинник + 7 гостей)",
+            "Праздничный вынос торта и 2 пиццы",
+            "Скидка 20% на детей сверх пакета",
+            "Купон −30% на следующее посещение"
+          ],
+          maxi: [
+            "Вход для 12 детей (именинник + 11 гостей)",
+            "Праздничный вынос торта и 3 пиццы",
+            "Скидка 20% на детей сверх пакета",
+            "Купон −50% на следующее посещение"
+          ]
+        },
+        attractions: [
+          {
+            key: "Поролоновая яма и горка",
+            title: "Поролоновая яма и горка",
+            desc: "Мягкие кубы, гимнастические кольца, подвесные ступени и яркая горка для активных игр."
+          },
+          {
+            key: "Мини-автодром",
+            title: "Мини-автодром",
+            desc: "Трек с машинками, фишками и дорожными знаками для юных гонщиков."
+          },
+          {
+            key: "Горки и скалодром",
+            title: "Горки и скалодром",
+            desc: "Спиральная и широкая горки, ступени для подъёма и мягкая игровая зона."
+          }
+        ],
+        rooms: [
+          {
+            img: "image5.jpeg",
+            label: "Банкетная зона и столики",
+            title: "Банкетная зона",
+            sub: "Детские и взрослые столики, декор и домик-дерево",
+            mascot: "Bloom4.jpeg",
+            speech: "Здесь накрываем праздничный стол и выносим торт!"
+          },
+          {
+            img: "image3.jpeg",
+            label: "Зона Circle Time с зелёным деревом",
+            title: "Зона Circle Time",
+            sub: "Уютное пространство с домиком-деревом и подушками",
+            mascot: "Bloom2.jpeg",
+            speech: "Уютная зона для отдыха малышей и сказок"
+          },
+          {
+            img: "Image2.jpeg",
+            label: "Двухуровневый лабиринт и диваны",
+            title: "Двухуровневый лабиринт",
+            sub: "Большой игровой комплекс и мягкие диваны для гостей",
+            mascot: "Bloom1.jpeg",
+            speech: "Огромный лабиринт и мягкие диваны для родителей"
+          },
+          {
+            img: "image0.jpeg",
+            label: "Горки и скалодром",
+            title: "Горки и скалодром",
+            sub: "Спуски, ступени для подъёма и светлый игровой зал",
+            mascot: "Bloom3.jpeg",
+            speech: "Весёлые спуски и скалодром для активных команд"
+          }
+        ],
+        faqs: [
+          {
+            q: "Как работает предоплата 20% и оплата через Kaspi Gold?",
+            a: "Для закрепления даты и времени вносится предоплата 20% от общей суммы праздника. Система формирует индивидуальный код брони — укажите его в комментариях при переводе на Kaspi Gold или покажите администратору, чтобы оплата сразу закрепилась за вашим праздником."
+          },
+          {
+            q: "Какие способы оплаты доступны в BloomCity Park?",
+            a: "Вы можете выбрать оплату через Kaspi QR / Kaspi Gold, банковской картой или наличными в парке. Предоплата 20% фиксирует бронь, а оставшаяся часть оплачивается в день праздника."
+          },
+          {
+            q: "Как работает скидка 30% в будни и скидка 20% на детей?",
+            a: "При выборе даты с понедельника по пятницу стоимость базового пакета автоматически снижается на 30%. Если детей придёт больше, чем включено в пакет, за каждого дополнительного ребёнка действует скидка 20% от стандартного входного билета."
+          },
+          {
+            q: "Можно ли принести свой праздничный торт?",
+            a: "Да, праздничный торт и свечи можно принести с собой — команда проведёт торжественный вынос с поздравлением именинника. Остальные блюда и напитки заказываются по банкетному меню BloomCity Park."
+          },
+          {
+            q: "Нужно ли доплачивать за взрослых сопровождающих?",
+            a: "Сопровождающие родители именинника проходят бесплатно. Для остальных взрослых гостей можно отметить соответствующую опцию в расчёте или уточнить количество при визите."
+          },
+          {
+            q: "Можно ли перенести праздник, если ребёнок заболел?",
+            a: "Да, предупредите менеджера минимум за 24 часа до начала — мы бесплатно перенесём дату праздника на другое свободное время."
+          }
+        ],
+        waLines: {
+          header: "Здравствуйте! Хочу закрепить бронь в BloomCity Park и отправить чек:",
+          code: "• Код брони: {code}",
+          recipient: "• Получатель Kaspi Gold: {recipient} ({phone})",
+          pkg: "• Пакет: {pkg} ({day})",
+          dt: "• Дата и время: {dt}",
+          kids: "• Детей: {kids}",
+          contact: "• Именинник и родитель: {contact}",
+          pay: "• Способ оплаты: {pay}",
+          dep: "• Предоплата 20%: {dep} (из {total})",
+          comment: "• Пожелания / зоны: {comment}",
+          footer: "Подскажите, пожалуйста, по деталям и прикрепляю чек."
+        }
+      },
+
+      kk: {
+        pageTitle: "BloomCity Park — Туған күндер, пакеттер және кесте",
+        navZones: "Аттракциондар",
+        navRooms: "Бөлмелер мен аймақтар",
+        navRoomsFull: "Бөлмелер мен банкет аймақтары",
+        navPackages: "Пакеттер",
+        navPackagesFull: "Туған күн пакеттері",
+        navCalendar: "Күнтізбе",
+        navCalendarFull: "Бос уақыт күнтізбесі",
+        navFaq: "Жиі қойылатын сұрақтар",
+        langLabel: "Сайт тілі:",
+        bookBtn: "Брондау",
+        heroKicker: "BloomCity Park · Туған күндер мен мерекелер",
+        heroTitle: "BloomCity Park-тегі мереке — 20% алдын ала төлем есебімен",
+        heroDesc: "«Брондау» батырмасын басыңыз — туған күн иесі мен ата-ана деректерін енгізіңіз, төлем тәсілін таңдаңыз, күннің бос уақытын қараңыз және Kaspi Gold үшін жеке код алыңыз.",
+        heroScheduleBtn: "Бос уақытты қарау",
+        heroBadge: "Bloom BloomCity Park-ке шақырады!",
+        heroOverlay: "Ойын кешені және демалыс аймағы",
+        zonesTitle: "Мерекенің танымал аймақтары",
+        zonesSub: "Туған күн сценарийіне қосуға болатын белсенді ойындар.",
+        zoneBtn: "Осы аймақпен брондау",
+        roomsTitle: "Локациялар және банкет аймақтары",
+        roomsSub: "Толығырақ қарау үшін кез келген аймақты басыңыз.",
+        pkgTitle: "Туған күн пакеттері",
+        pkgSub: "Ыңғайлы пакетті таңдаңыз — Boom Bala сияқты кезең-кезеңімен есептеу ашылады.",
+        weekendBtn: "Демалыс күндері",
+        weekdayBtn: "Жұмыс күндері (−30%)",
+        pkgBookPrefix: "Брондау",
+        pkgUpToKids: "{n} балаға дейін",
+        pkgExtraKidShort: "Қосымша бала {price}",
+        pkgWeekdayLine: "Жұмыс күндері (−30%): {price} · Қосымша бала: {kid}",
+        calTitle: "Бос емес күндер мен уақыт күнтізбесі",
+        calSub: "Бос және бос емес слоттарды көру үшін күнді таңдаңыз. Бос уақытты бассаңыз — пакет таңдау ашылады.",
+        legendFree: "Бос",
+        legendBusy: "Бос емес",
+        calSelectedTitle: "{date} күніне кесте",
+        calSelectedSubFree: "Бос слоттар: {total} ішінен {free}. Есептеу үшін бос уақытты басыңыз.",
+        calSelectedSubFull: "Бұл күні негізгі слоттардың бәрі бос емес — көрші күнді таңдаңыз.",
+        bloomTipTitle: "Bloom кеңесі",
+        calBloomFree: "Bloom кеңесі: таңдалған күні әлі бос уақыт бар ({free}). Кез келгенін басыңыз!",
+        calBloomFull: "Бұл күні барлық уақыт бос емес — Bloom басқа ыңғайлы уақытты таңдауға көмектеседі.",
+        slotFreeLabel: "Мерекеге бос",
+        slotBusyDefault: "Брондалған",
+        slotBusyPkg: "Бронь · {pkg} пакеті",
+        slotBadgeFree: "Таңдау",
+        slotBadgeBusy: "Бос емес",
+        dayFullBusy: "Бәрі бос емес",
+        dayPartialBusy: "Бос емес {busy}/{total}",
+        dayFreeCount: "{free} бос",
+        faqTitle: "Жиі қойылатын сұрақтар",
+        faqSub: "BloomCity Park-тегі мереке алдында ата-аналарға маңызды ақпарат.",
+        faqCardTitle: "Сұрақтарыңыз қалды ма?",
+        faqCardDesc: "Bloom 20% алдын ала төлем, Kaspi Gold, жеңілдіктер және қонақтар туралы жиі қойылатын сұрақтарға жауап жинады.",
+        footerText: "BloomCity Park · Bloom бренд тұмары · Туған күннің интерактивті макеті",
+        step1Title: "1. Пакетті және апта күнін таңдаңыз",
+        step1Desc: "Жұмыс күндері BloomCity Park-тің кез келген пакетіне 30% жеңілдік бар.",
+        step2Title: "2. Күн, бос уақыт және қонақтар",
+        step2Desc: "Таңдалған күннің бос немесе бос еместігі және қандай слоттар ашық екені бірден көрінеді.",
+        dateLabel: "Мереке күні",
+        dayStatusLabel: "Күн мәртебесі",
+        timeLabel: "Басталу уақыты (бос емес слоттар қолжетімсіз)",
+        slotStateFree: "Бос",
+        slotStateBusy: "Бос емес",
+        kidsCountLabel: "Балалар саны (туған күн иесімен бірге)",
+        kidsHint: "{pkg} пакетіне {n} бала кіреді. Одан жоғары — {price} (−20%).",
+        step3Title: "3. Туған күн иесі, ата-ана деректері және опциялар",
+        step3Desc: "Туған күн иесінің аты мен туған жылын, ата-ана нөмірін және қосымша опцияларды көрсетіңіз.",
+        childNameLabel: "Туған күн иесінің аты *",
+        childNamePh: "Мысалы: Әмина",
+        childYearLabel: "Туған жылы *",
+        parentPhoneLabel: "Ата-ана нөмірі *",
+        addonPizza: "Үстелге мерекелік пиццалар (+2 дана)",
+        addonAnimator: "Аниматор + тақырыптық квест",
+        addonAdults: "Қосылғаннан тыс ересек қонақтар (5 адамға дейін)",
+        commentLabel: "Таңдалған аймақтар және тілектер",
+        commentPh: "Мысалы: поролон шұңқыры, мини-автодром, торт шығару...",
+        step4Title: "4. Бронь төлемі (20%) және Kaspi Gold коды",
+        step4Desc: "Төлем тәсілін таңдаңыз. Броньды бекіту үшін жалпы соманың 20%-ы төленеді.",
+        payKaspi: "Kaspi Gold / QR",
+        payCard: "Банк картасы",
+        payCash: "Паркте қолма-қол",
+        reqTitle: "20% алдын ала төлемге арналған деректемелер мен код:",
+        instKaspi: "20% алдын ала төлемді Kaspi Gold-қа аударыңыз және түсініктемеге жеке кодты жазыңыз.",
+        instCard: "20% алдын ала төлемді картамен төлегенде осы кодты көрсетіңіз — ол төлемді күніңіз бен уақытыңызға бекітеді.",
+        instCash: "20% алдын ала төлемді қолма-қол немесе Kaspi Gold арқылы төлегенде паркте осы кодты атаңыз.",
+        copyBtn: "Көшіру",
+        copiedBtn: "Көшірілді",
+        newCodeBtn: "Жаңа код",
+        kaspiRecipientLabel: "Kaspi Gold алушысы",
+        kaspiPhoneLabel: "Телефон / шот нөмірі",
+        rGuestLabel: "Туған күн иесі және ата-ана",
+        rPkgLabel: "Пакет және тариф",
+        rDateLabel: "Күн, бос уақыт және сағат",
+        rSubLabel: "База + қосымша балалар + опциялар",
+        rDepLabel: "Қазір броньға төленетін сома (20%):",
+        rRemLabel: "Мереке күні қалатын сома (80%)",
+        rTotLabel: "Мерекенің жалпы сомасы:",
+        waTitle: "Чекті жіберу және нақтылау",
+        waDesc: "Менеджермен (+7 777 200-98-17) чат ашылады — хабарламаға бронь коды, күн және 20% сомасы автоматты түрде қойылады.",
+        waBtn: "WhatsApp-қа өту",
+        backBtn: "Артқа",
+        nextBtn: "Келесі →",
+        doneBtn: "Дайын",
+        prepaymentShort: "Алдын ала төлем 20% · {pkg}",
+        dayStatusFullBanner: "Бұл күн толық бос емес — басқа күнді таңдаңыз",
+        dayStatusFullBadge: "Күн толық бос емес",
+        dayStatusPartialBanner: "Күн ішінара бос емес ({total} слоттың {busy}-і бос емес) · Бос: {slots}",
+        dayStatusPartialBadge: "Ішінара бос емес ({busy}/{total})",
+        dayStatusFreeBanner: "Күн бос — барлық слот қолжетімді",
+        dayStatusFreeBadge: "Күн бос",
+        guestNameMissing: "Аты көрсетілмеген",
+        phoneMissing: "көрсетілмеген",
+        childAgeFmt: "{name} ({year} ж., {age} жас)",
+        childYearFmt: "{name} ({year} ж.)",
+        phoneFmt: "Тел.: {phone}",
+        dateFullFmt: "{date} · Күн толық бос емес",
+        dateSlotFmt: "{date}, {time} · {status}",
+        benefitLine: "Бронь коды: {code} · Алушы: {recipient}",
+        benefitSaved: " · Жеңілдік үнемдеуі: {saved}",
+        stepMeta: {
+          1: { badge: "4 қадамның 1-і", speech: "Bloom мінсіз пакетті таңдауға көмектеседі!" },
+          2: { badge: "4 қадамның 2-і", speech: "Күннің бос-бос еместігін және ашық слоттарды тексереміз" },
+          3: { badge: "4 қадамның 3-і", speech: "Туған күн иесі, ата-ана деректерін және опцияларды енгізіңіз" },
+          4: { badge: "4 қадамның 4-і", speech: "Броньға 20% алдын ала төлем және жеке Kaspi Gold коды" }
+        },
+        pkgTags: { mini: "Базалық", medi: "Танымал", maxi: "Максимум" },
+        pkgFeatures: {
+          mini: [
+            "6 балаға кіру (туған күн иесі + 5 қонақ)",
+            "Банкет аймағы және дастарқан жабдығы",
+            "Пакеттен тыс балаларға 20% жеңілдік",
+            "Келесі келуге −20% купон"
+          ],
+          medi: [
+            "8 балаға кіру (туған күн иесі + 7 қонақ)",
+            "Тортты салтанатты шығару және 2 пицца",
+            "Пакеттен тыс балаларға 20% жеңілдік",
+            "Келесі келуге −30% купон"
+          ],
+          maxi: [
+            "12 балаға кіру (туған күн иесі + 11 қонақ)",
+            "Тортты салтанатты шығару және 3 пицца",
+            "Пакеттен тыс балаларға 20% жеңілдік",
+            "Келесі келуге −50% купон"
+          ]
+        },
+        attractions: [
+          {
+            key: "Поролоновая яма и горка",
+            title: "Поролон шұңқыры мен сырғанақ",
+            desc: "Жұмсақ текшелер, гимнастикалық шығыршықтар, аспалы баспалдақтар және белсенді ойынға арналған сырғанақ."
+          },
+          {
+            key: "Мини-автодром",
+            title: "Мини-автодром",
+            desc: "Жас жүргізушілерге арналған көліктері, фишкалары және жол белгілері бар жолақ."
+          },
+          {
+            key: "Горки и скалодром",
+            title: "Сырғанақтар мен скалодром",
+            desc: "Бұрандалы және кең сырғанақтар, көтерілу баспалдақтары және жұмсақ ойын аймағы."
+          }
+        ],
+        rooms: [
+          {
+            img: "image5.jpeg",
+            label: "Банкет аймағы және үстелдер",
+            title: "Банкет аймағы",
+            sub: "Балалар мен ересектер үстелдері, декор және ағаш үйшік",
+            mascot: "Bloom4.jpeg",
+            speech: "Мұнда мерекелік дастарқан жайып, торт шығарамыз!"
+          },
+          {
+            img: "image3.jpeg",
+            label: "Жасыл ағашы бар Circle Time аймағы",
+            title: "Circle Time аймағы",
+            sub: "Үйшік-ағашы мен жастықтары бар жайлы кеңістік",
+            mascot: "Bloom2.jpeg",
+            speech: "Кішкентайлардың демалуы мен ертегіге арналған жайлы аймақ"
+          },
+          {
+            img: "Image2.jpeg",
+            label: "Қос қабатты лабиринт және дивандар",
+            title: "Қос қабатты лабиринт",
+            sub: "Үлкен ойын кешені және қонақтарға арналған жұмсақ дивандар",
+            mascot: "Bloom1.jpeg",
+            speech: "Үлкен лабиринт және ата-аналарға арналған жұмсақ дивандар"
+          },
+          {
+            img: "image0.jpeg",
+            label: "Сырғанақтар мен скалодром",
+            title: "Сырғанақтар мен скалодром",
+            sub: "Түсу жолдары, көтерілу баспалдақтары және жарық зал",
+            mascot: "Bloom3.jpeg",
+            speech: "Белсенді командаларға арналған көңілді түсулер мен скалодром"
+          }
+        ],
+        faqs: [
+          {
+            q: "20% алдын ала төлем және Kaspi Gold арқылы төлеу қалай жұмыс істейді?",
+            a: "Күн мен уақытты бекіту үшін мерекенің жалпы сомасының 20%-ы алдын ала төленеді. Жүйе жеке бронь кодын қалыптастырады — оны Kaspi Gold аударымының түсініктемесінде көрсетіңіз немесе әкімшіге көрсетіңіз."
+          },
+          {
+            q: "BloomCity Park-те қандай төлем тәсілдері бар?",
+            a: "Kaspi QR / Kaspi Gold, банк картасы немесе паркте қолма-қол төлеуді таңдай аласыз. 20% алдын ала төлем броньды бекітеді, қалған сома мереке күні төленеді."
+          },
+          {
+            q: "Жұмыс күндері 30% жеңілдік және балаларға 20% жеңілдік қалай есептеледі?",
+            a: "Дүйсенбіден жұмаға дейінгі күнді таңдағанда базалық пакет құны автоматты түрде 30%-ға төмендейді. Пакеттегіден көп бала келсе, әр қосымша балаға стандартты билеттен 20% жеңілдік беріледі."
+          },
+          {
+            q: "Өз мерекелік тортымызды әкелуге бола ма?",
+            a: "Иә, мерекелік торт пен шамдарды өзіңізбен бірге әкелуге болады — команда туған күн иесін құттықтап, салтанатты түрде шығарады. Қалған тағамдар мен сусындар банкет мәзірінен алынады."
+          },
+          {
+            q: "Бірге келетін ересектерге қосымша төлем керек пе?",
+            a: "Туған күн иесін ертіп келетін ата-аналар тегін кіреді. Қалған ересек қонақтар үшін есептеуде тиісті опцияны белгілеуге немесе келгенде нақтылауға болады."
+          },
+          {
+            q: "Бала ауырып қалса, мерекені ауыстыруға бола ма?",
+            a: "Иә, басталуына кемінде 24 сағат қалғанда менеджерге ескертіңіз — мереке күнін басқа бос уақытқа тегін ауыстырамыз."
+          }
+        ],
+        waLines: {
+          header: "Сәлеметсіз бе! BloomCity Park-те броньды бекітіп, чек жібергім келеді:",
+          code: "• Бронь коды: {code}",
+          recipient: "• Kaspi Gold алушысы: {recipient} ({phone})",
+          pkg: "• Пакет: {pkg} ({day})",
+          dt: "• Күні мен уақыты: {dt}",
+          kids: "• Балалар саны: {kids}",
+          contact: "• Туған күн иесі және ата-ана: {contact}",
+          pay: "• Төлем тәсілі: {pay}",
+          dep: "• 20% алдын ала төлем: {dep} ({total} ішінен)",
+          comment: "• Тілектер / аймақтар: {comment}",
+          footer: "Толығырақ айтып жіберсеңіз, чекті қоса жолдаймын."
+        }
+      },
+
+      en: {
+        pageTitle: "BloomCity Park — Birthdays, Packages & Schedule",
+        navZones: "Attractions",
+        navRooms: "Rooms & Zones",
+        navRoomsFull: "Rooms & Banquet Zones",
+        navPackages: "Packages",
+        navPackagesFull: "Birthday Packages",
+        navCalendar: "Calendar",
+        navCalendarFull: "Availability Calendar",
+        navFaq: "FAQ",
+        langLabel: "Website language:",
+        bookBtn: "Book Now",
+        heroKicker: "BloomCity Park · Birthdays & Celebrations",
+        heroTitle: "Celebrate at BloomCity Park with 20% Deposit Calculation",
+        heroDesc: "Click “Book Now” — enter the birthday child and parent details, choose a payment method, check daily availability, and get a personal code for Kaspi Gold.",
+        heroScheduleBtn: "View Availability",
+        heroBadge: "Bloom welcomes you to BloomCity Park!",
+        heroOverlay: "Play complex & lounge area",
+        zonesTitle: "Popular Party Zones",
+        zonesSub: "Active attractions you can include in your birthday scenario.",
+        zoneBtn: "Book with this zone",
+        roomsTitle: "Locations & Banquet Zones",
+        roomsSub: "Click any zone to take a closer look.",
+        pkgTitle: "Birthday Packages",
+        pkgSub: "Choose a package to launch the step-by-step configurator, just like Boom Bala.",
+        weekendBtn: "Weekends",
+        weekdayBtn: "Weekdays (−30%)",
+        pkgBookPrefix: "Book",
+        pkgUpToKids: "Up to {n} kids",
+        pkgExtraKidShort: "Extra kid {price}",
+        pkgWeekdayLine: "Weekdays (−30%): {price} · Extra kid: {kid}",
+        calTitle: "Busy Days & Time Calendar",
+        calSub: "Pick a day to see busy and open slots. Click any open slot to jump straight into package selection.",
+        legendFree: "Available",
+        legendBusy: "Booked",
+        calSelectedTitle: "Schedule for {date}",
+        calSelectedSubFree: "Open slots: {free} of {total}. Click an open time slot to calculate.",
+        calSelectedSubFull: "All main slots on this day are booked — please choose another date.",
+        bloomTipTitle: "Bloom’s Tip",
+        calBloomFree: "Bloom says: there are still open slots ({free}) on this date. Tap any of them!",
+        calBloomFull: "All slots on this day are booked — Bloom will help you pick another convenient time.",
+        slotFreeLabel: "Open for celebration",
+        slotBusyDefault: "Booked",
+        slotBusyPkg: "Booked · {pkg} package",
+        slotBadgeFree: "Select",
+        slotBadgeBusy: "Booked",
+        dayFullBusy: "All booked",
+        dayPartialBusy: "{busy}/{total} booked",
+        dayFreeCount: "{free} open",
+        faqTitle: "Frequently Asked Questions",
+        faqSub: "Everything parents should know before a celebration at BloomCity Park.",
+        faqCardTitle: "Still have questions?",
+        faqCardDesc: "Bloom gathered answers to common questions about the 20% deposit, Kaspi Gold, discounts, and guests.",
+        footerText: "BloomCity Park · Brand Mascot Bloom · Interactive Birthday Configurator",
+        step1Title: "1. Choose Package & Day Type",
+        step1Desc: "Weekdays include a 30% discount on any BloomCity Park package.",
+        step2Title: "2. Date, Availability & Guests",
+        step2Desc: "See right away if the selected date is busy or has open time slots.",
+        dateLabel: "Event Date",
+        dayStatusLabel: "Day Status",
+        timeLabel: "Start Time (booked slots are disabled)",
+        slotStateFree: "Open",
+        slotStateBusy: "Booked",
+        kidsCountLabel: "Number of Kids (including birthday child)",
+        kidsHint: "{pkg} includes {n} kids. Extra kids — {price} (−20%).",
+        step3Title: "3. Child, Parent Details & Add-ons",
+        step3Desc: "Enter the birthday child’s name and birth year, parent phone number, and optional extras.",
+        childNameLabel: "Birthday Child’s Name *",
+        childNamePh: "For example: Amina",
+        childYearLabel: "Birth Year *",
+        parentPhoneLabel: "Parent’s Phone *",
+        addonPizza: "Party pizzas for the table (+2 pcs.)",
+        addonAnimator: "Animator + themed quest",
+        addonAdults: "Accompanying adults beyond included (up to 5)",
+        commentLabel: "Selected Zones & Notes",
+        commentPh: "For example: foam pit, mini auto-track, cake presentation...",
+        step4Title: "4. 20% Deposit Payment & Kaspi Gold Code",
+        step4Desc: "Choose your payment method. A 20% deposit of the total amount secures the booking.",
+        payKaspi: "Kaspi Gold / QR",
+        payCard: "Bank Card",
+        payCash: "Cash at Park",
+        reqTitle: "Details & code for 20% deposit payment:",
+        instKaspi: "Transfer the 20% deposit to Kaspi Gold and include your personal booking code in the transfer note.",
+        instCard: "Provide this code when paying the 20% deposit by card to link it to your date and time.",
+        instCash: "Share this code at the park when paying the 20% deposit in cash or via Kaspi Gold.",
+        copyBtn: "Copy",
+        copiedBtn: "Copied",
+        newCodeBtn: "New Code",
+        kaspiRecipientLabel: "Kaspi Gold Recipient",
+        kaspiPhoneLabel: "Phone / Account Number",
+        rGuestLabel: "Child & Parent",
+        rPkgLabel: "Package & Rate",
+        rDateLabel: "Date, Status & Time",
+        rSubLabel: "Base + extra kids + add-ons",
+        rDepLabel: "Due now for booking (20%):",
+        rRemLabel: "Balance on event day (80%)",
+        rTotLabel: "Total celebration amount:",
+        waTitle: "Send Receipt & Confirm Details",
+        waDesc: "Opens a chat with our manager (+7 777 200-98-17) with your booking code, date, and 20% deposit pre-filled.",
+        waBtn: "Open WhatsApp",
+        backBtn: "Back",
+        nextBtn: "Next →",
+        doneBtn: "Done",
+        prepaymentShort: "20% Deposit · {pkg}",
+        dayStatusFullBanner: "This day is fully booked — please choose another date",
+        dayStatusFullBadge: "Fully Booked",
+        dayStatusPartialBanner: "Partially booked ({busy} of {total} slots taken) · Open: {slots}",
+        dayStatusPartialBadge: "Partially Booked ({busy}/{total})",
+        dayStatusFreeBanner: "Day is open — all time slots are available",
+        dayStatusFreeBadge: "Available",
+        guestNameMissing: "Name not specified",
+        phoneMissing: "not specified",
+        childAgeFmt: "{name} ({year}, {age} yrs)",
+        childYearFmt: "{name} ({year})",
+        phoneFmt: "Tel.: {phone}",
+        dateFullFmt: "{date} · Fully Booked",
+        dateSlotFmt: "{date} at {time} · {status}",
+        benefitLine: "Booking code: {code} · Recipient: {recipient}",
+        benefitSaved: " · Discount savings: {saved}",
+        stepMeta: {
+          1: { badge: "Step 1 of 4", speech: "Bloom will help you pick the best package!" },
+          2: { badge: "Step 2 of 4", speech: "Let’s check availability and open slots for your date" },
+          3: { badge: "Step 3 of 4", speech: "Add child and parent details along with extra options" },
+          4: { badge: "Step 4 of 4", speech: "20% deposit calculation and personal Kaspi Gold code" }
+        },
+        pkgTags: { mini: "Starter", medi: "Popular", maxi: "Maximum" },
+        pkgFeatures: {
+          mini: [
+            "Admission for 6 kids (birthday child + 5 guests)",
+            "Banquet area & table setting",
+            "20% discount on extra kids above package",
+            "−20% coupon for next visit"
+          ],
+          medi: [
+            "Admission for 8 kids (birthday child + 7 guests)",
+            "Cake presentation & 2 pizzas",
+            "20% discount on extra kids above package",
+            "−30% coupon for next visit"
+          ],
+          maxi: [
+            "Admission for 12 kids (birthday child + 11 guests)",
+            "Cake presentation & 3 pizzas",
+            "20% discount on extra kids above package",
+            "−50% coupon for next visit"
+          ]
+        },
+        attractions: [
+          {
+            key: "Поролоновая яма и горка",
+            title: "Foam Pit & Slide",
+            desc: "Soft foam cubes, gymnastics rings, hanging steps, and a bright slide for active play."
+          },
+          {
+            key: "Мини-автодром",
+            title: "Mini Auto-Track",
+            desc: "Driving track with mini cars, cones, and road signs for young racers."
+          },
+          {
+            key: "Горки и скалодром",
+            title: "Slides & Climbing Wall",
+            desc: "Spiral and wide slides, climbing steps, and a soft play space."
+          }
+        ],
+        rooms: [
+          {
+            img: "image5.jpeg",
+            label: "Banquet zone & tables",
+            title: "Banquet Zone",
+            sub: "Kids’ and adults’ tables, decor & treehouse",
+            mascot: "Bloom4.jpeg",
+            speech: "We set the party table and bring out the cake right here!"
+          },
+          {
+            img: "image3.jpeg",
+            label: "Circle Time zone with green tree",
+            title: "Circle Time Zone",
+            sub: "Cozy space with a treehouse and cushions",
+            mascot: "Bloom2.jpeg",
+            speech: "A cozy spot for little ones to rest and enjoy stories"
+          },
+          {
+            img: "Image2.jpeg",
+            label: "Two-level maze & sofas",
+            title: "Two-Level Maze",
+            sub: "Large play structure and soft sofas for guests",
+            mascot: "Bloom1.jpeg",
+            speech: "A huge play maze and comfy sofas for parents"
+          },
+          {
+            img: "image0.jpeg",
+            label: "Slides & climbing wall",
+            title: "Slides & Climbing Wall",
+            sub: "Slides, climbing steps & bright play hall",
+            mascot: "Bloom3.jpeg",
+            speech: "Fun slides and climbing for energetic teams"
+          }
+        ],
+        faqs: [
+          {
+            q: "How does the 20% deposit and Kaspi Gold payment work?",
+            a: "A 20% deposit of the total celebration amount secures your date and time. The system generates a unique booking code — enter it in your Kaspi Gold transfer comment or show it to the administrator."
+          },
+          {
+            q: "What payment methods are accepted at BloomCity Park?",
+            a: "You can pay via Kaspi QR / Kaspi Gold, bank card, or cash at the park. The 20% deposit locks in your booking, and the remaining balance is paid on the day of the event."
+          },
+          {
+            q: "How do the 30% weekday discount and 20% extra-kid discount work?",
+            a: "Choosing a Monday–Friday date automatically reduces the base package price by 30%. If more kids attend than included in the package, each extra child gets a 20% discount off the standard admission price."
+          },
+          {
+            q: "Can we bring our own birthday cake?",
+            a: "Yes, you can bring your own birthday cake and candles — our team will host the cake presentation and sing happy birthday. Other food and drinks are ordered from the BloomCity Park banquet menu."
+          },
+          {
+            q: "Is there an extra charge for accompanying adults?",
+            a: "Parents accompanying the birthday child enter free of charge. For additional adult guests, you can select the add-on option or confirm the count upon arrival."
+          },
+          {
+            q: "Can we reschedule if a child gets sick?",
+            a: "Yes, let our manager know at least 24 hours before the event and we will gladly reschedule to another available slot at no extra charge."
+          }
+        ],
+        waLines: {
+          header: "Hello! I would like to confirm my booking at BloomCity Park and send the receipt:",
+          code: "• Booking code: {code}",
+          recipient: "• Kaspi Gold recipient: {recipient} ({phone})",
+          pkg: "• Package: {pkg} ({day})",
+          dt: "• Date & time: {dt}",
+          kids: "• Kids: {kids}",
+          contact: "• Child & parent: {contact}",
+          pay: "• Payment method: {pay}",
+          dep: "• 20% deposit: {dep} (out of {total})",
+          comment: "• Zones / notes: {comment}",
+          footer: "Please let me know the details; attaching my receipt."
+        }
+      }
+    };
+
+    const LOCALE_MAP = {
+      ru: "ru-RU",
+      kk: "kk-KZ",
+      en: "en-US"
+    };
+
+    const PACKAGES = [
+      {
+        id: "mini",
+        name: "MINI",
+        mascot: "Bloom1.jpeg",
+        weekendPrice: 45000,
+        includedKids: 6,
+        extraKidPrice: 4500
+      },
+      {
+        id: "medi",
+        name: "MEDI",
+        mascot: "Bloom4.jpeg",
+        weekendPrice: 69000,
+        includedKids: 8,
+        extraKidPrice: 5000
+      },
+      {
+        id: "maxi",
+        name: "MAXI",
+        mascot: "Bloom3.jpeg",
+        weekendPrice: 98000,
+        includedKids: 12,
+        extraKidPrice: 5500
+      }
+    ];
+
+    const TIME_SLOTS = ["11:00", "14:00", "17:00", "19:30"];
+
+    const BUSY_BY_OFFSET = {
+      0: { "14:00": { pkg: "MEDI" }, "17:00": { pkg: "MAXI" } },
+      1: { "11:00": { pkg: "MINI" } },
+      2: { "14:00": { pkg: "MAXI" }, "17:00": { pkg: "MEDI" }, "19:30": { pkg: "MEDI" } },
+      3: {},
+      4: { "14:00": { pkg: "MINI" } },
+      5: { "11:00": { pkg: "MEDI" }, "14:00": { pkg: "MAXI" }, "17:00": { pkg: "MEDI" } },
+      6: { "14:00": { pkg: "MEDI" }, "19:30": { pkg: "MINI" } },
+      7: { "17:00": { pkg: "MAXI" } },
+      8: {},
+      9: { "11:00": { pkg: "MINI" }, "17:00": { pkg: "MEDI" } },
+      10: { "14:00": { pkg: "MAXI" } },
+      12: { "11:00": { pkg: "MEDI" }, "14:00": { pkg: "MEDI" }, "17:00": { pkg: "MAXI" }, "19:30": { pkg: "MINI" } }
+    };
+
+    const KASPI_REQUISITES = {
+      recipient: "ИП BloomCity Park / Сымбат А.",
+      phone: "+7 (777) 200-98-17"
+    };
+
+    const MANAGER_WHATSAPP = "77772009817";
+
+    let currentLang = "kk";
+    let selectedPkgId = "medi";
+    let dayMode = "weekend";
+    let guestsCount = 8;
+    let selectedTime = "14:00";
+    let currentQuizStep = 1;
+    let paymentMethod = "kaspi";
+    let activeRoomIndex = 0;
+    let bookingCode = "BC-" + Math.floor(1000 + Math.random() * 9000);
+
+    const nowObj = new Date("2026-12-02T12:00:00");
+    const todayStr = "2026-12-02";
+    let selectedCalDate = "2026-12-12";
+
+    const pkgGrid = document.getElementById("pkgGrid");
+    const quizPkgList = document.getElementById("quizPkgList");
+    const qDateInput = document.getElementById("qDateInput");
+    const qChildNameInput = document.getElementById("qChildNameInput");
+    const qChildYearInput = document.getElementById("qChildYearInput");
+    const qParentPhoneInput = document.getElementById("qParentPhoneInput");
+    const qCommentInput = document.getElementById("qCommentInput");
+    const qAddonPizza = document.getElementById("qAddonPizza");
+    const qAddonAnimator = document.getElementById("qAddonAnimator");
+    const qAddonAdults = document.getElementById("qAddonAdults");
+
+    const t = () => I18N[currentLang] || I18N.ru;
+    const fmt = (val) => new Intl.NumberFormat(LOCALE_MAP[currentLang] || "ru-RU").format(Math.round(val)) + " ₸";
+    const fillTemplate = (str, vars = {}) => str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{${k}}`));
+
+    function getBusyLabelText(busyEntry) {
+      const dict = t();
+      if (!busyEntry) return "";
+      if (typeof busyEntry === "string") return busyEntry;
+      if (busyEntry.pkg) return fillTemplate(dict.slotBusyPkg, { pkg: busyEntry.pkg });
+      return dict.slotBusyDefault;
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.title = t().pageTitle;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t()[key] !== undefined) {
+          el.textContent = t()[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t()[key] !== undefined) {
+          el.placeholder = t()[key];
+        }
+      });
+
+      renderAttractions();
+      renderRooms();
+      renderFaq();
+      renderPackages();
+      renderCalendar();
+      updatePaymentInstructionText();
+      setQuizStep(currentQuizStep);
+      calculate();
+    }
+
+    function renderAttractions() {
+      const grid = document.getElementById("attractionsGrid");
+      const visuals = [
+        { img: "image4.jpeg", bloom: "Bloom4.jpeg" },
+        { img: "image1.jpeg", bloom: "Bloom3.jpeg" },
+        { img: "image0.jpeg", bloom: "Bloom1.jpeg" }
+      ];
+
+      grid.innerHTML = t().attractions.map((item, idx) => {
+        const v = visuals[idx] || visuals[0];
+        const safeZone = item.title.replace(/'/g, "\\'");
+        return `
+          <article class="attr-card">
+            <div class="attr-visual">
+              <img src="${v.img}" alt="${item.title}" class="zone-photo" />
+              <img src="${v.bloom}" alt="Bloom" class="card-corner-bloom" />
+            </div>
+            <div class="attr-body">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              <button type="button" class="btn-pill" style="width: 100%;" onclick="openBookingQuiz({ zone: '${safeZone}', step: 1 })">
+                ${t().zoneBtn}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderRooms() {
+      const panel = document.getElementById("roomsSelectorPanel");
+      const rooms = t().rooms;
+      panel.innerHTML = rooms.map((r, idx) => `
+        <button type="button" class="room-selector-btn ${idx === activeRoomIndex ? "active" : ""}" onclick="selectRoomByIndex(${idx})">
+          <img src="${r.img}" alt="${r.title}" />
+          <div class="room-btn-text">
+            <h4>${r.title}</h4>
+            <p>${r.sub}</p>
+          </div>
+        </button>
+      `).join("");
+      applyActiveRoomDisplay();
+    }
+
+    function applyActiveRoomDisplay() {
+      const r = t().rooms[activeRoomIndex] || t().rooms[0];
+      document.getElementById("roomMainImage").src = r.img;
+      document.getElementById("roomMainImage").alt = r.label;
+      document.getElementById("roomImageLabel").textContent = r.label;
+      document.getElementById("roomMascotBadge").src = r.mascot;
+      document.getElementById("roomMascotSpeech").textContent = r.speech;
+    }
+
+    function selectRoomByIndex(idx) {
+      activeRoomIndex = idx;
+      renderRooms();
+    }
+
+    function renderFaq() {
+      const list = document.getElementById("faqList");
+      const openIdx = Array.from(list.querySelectorAll(".faq-item")).findIndex((el) => el.classList.contains("open"));
+      const targetOpen = openIdx >= 0 ? openIdx : 0;
+
+      list.innerHTML = t().faqs.map((item, idx) => `
+        <div class="faq-item ${idx === targetOpen ? "open" : ""}">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>${item.q}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">${item.a}</div>
+        </div>
+      `).join("");
+    }
+
+    function regenerateBookingCode() {
+      bookingCode = "BC-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("individualBookingCode").textContent = bookingCode;
+      calculate();
+    }
+
+    function copyBookingCode(btnEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(bookingCode).catch(() => {});
+      }
+      btnEl.textContent = t().copiedBtn;
+      setTimeout(() => {
+        btnEl.textContent = t().copyBtn;
+      }, 1500);
+    }
+
+    function renderKaspiRequisites() {
+      document.getElementById("kaspiRecipientText").textContent = KASPI_REQUISITES.recipient;
+      document.getElementById("kaspiPhoneText").textContent = KASPI_REQUISITES.phone;
+      document.getElementById("kaspiRequisitesBlock").style.display =
+        paymentMethod === "kaspi" ? "grid" : "none";
+    }
+
+    function updatePaymentInstructionText() {
+      const inst = document.getElementById("payMethodInstruction");
+      if (paymentMethod === "kaspi") {
+        inst.textContent = t().instKaspi;
+      } else if (paymentMethod === "card") {
+        inst.textContent = t().instCard;
+      } else {
+        inst.textContent = t().instCash;
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      paymentMethod = method;
+      document.getElementById("payKaspi").classList.toggle("active", method === "kaspi");
+      document.getElementById("payCard").classList.toggle("active", method === "card");
+      document.getElementById("payCash").classList.toggle("active", method === "cash");
+      updatePaymentInstructionText();
+      renderKaspiRequisites();
+      calculate();
+    }
+
+    function dateFromOffset(offset) {
+      const d = new Date(todayStr + "T00:00:00");
+      d.setDate(d.getDate() + offset);
+      return d.toISOString().split("T")[0];
+    }
+
+
+    const KK_WEEKDAYS_SHORT = {
+      0: "жс",
+      1: "дс",
+      2: "сс",
+      3: "ср",
+      4: "бс",
+      5: "жм",
+      6: "сб"
+    };
+
+    const KK_MONTHS_GENITIVE = {
+      0: "қаңтар",
+      1: "ақпан",
+      2: "наурыз",
+      3: "сәуір",
+      4: "мамыр",
+      5: "маусым",
+      6: "шілде",
+      7: "тамыз",
+      8: "қыркүйек",
+      9: "қазан",
+      10: "қараша",
+      11: "желтоқсан"
+    };
+
+    const KK_MONTHS_SHORT = {
+      0: "қаң.",
+      1: "ақп.",
+      2: "нау.",
+      3: "сәу.",
+      4: "мам.",
+      5: "мау.",
+      6: "шіл.",
+      7: "там.",
+      8: "қыр.",
+      9: "қаз.",
+      10: "қар.",
+      11: "желт."
+    };
+
+    function formatKkWeekdayShort(dateObj) {
+      return KK_WEEKDAYS_SHORT[dateObj.getDay()] || "";
+    }
+
+    function formatKkMonthShortDay(dateObj) {
+      return `${dateObj.getDate()} ${KK_MONTHS_SHORT[dateObj.getMonth()] || ""}`;
+    }
+
+    function formatKkFullDate(dateObj) {
+      const day = dateObj.getDate();
+      const month = KK_MONTHS_GENITIVE[dateObj.getMonth()] || "";
+      const wk = KK_WEEKDAYS_SHORT[dateObj.getDay()] || "";
+      return `${day} ${month}, ${wk}`;
+    }
+
+    function formatLocalizedDate(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      if (currentLang === "kk") {
+        return formatKkFullDate(d);
+      }
+      return d.toLocaleDateString(LOCALE_MAP[currentLang] || "ru-RU", {
+        day: "numeric",
+        month: "long",
+        weekday: "short"
+      });
+    }
+
+    function getBusyMapForDate(dateStr) {
+      for (let i = 0; i < 14; i++) {
+        if (dateFromOffset(i) === dateStr && BUSY_BY_OFFSET[i]) {
+          return BUSY_BY_OFFSET[i];
+        }
+      }
+      return {};
+    }
+
+    function getDayOccupancySummary(dateStr) {
+      const busyMap = getBusyMapForDate(dateStr);
+      const busyCount = Object.keys(busyMap).length;
+      const freeSlots = TIME_SLOTS.filter((slot) => !busyMap[slot]);
+      const dict = t();
+
+      if (freeSlots.length === 0) {
+        return {
+          statusLabel: dict.dayStatusFullBadge,
+          bannerText: dict.dayStatusFullBanner,
+          isFull: true,
+          freeSlots
+        };
+      }
+      if (busyCount > 0) {
+        return {
+          statusLabel: fillTemplate(dict.dayStatusPartialBadge, { busy: busyCount, total: TIME_SLOTS.length }),
+          bannerText: fillTemplate(dict.dayStatusPartialBanner, {
+            busy: busyCount,
+            total: TIME_SLOTS.length,
+            slots: freeSlots.join(", ")
+          }),
+          isFull: false,
+          freeSlots
+        };
+      }
+      return {
+        statusLabel: dict.dayStatusFreeBadge,
+        bannerText: dict.dayStatusFreeBanner,
+        isFull: false,
+        freeSlots
+      };
+    }
+
+    function syncModalDayAndSlots(dateStr) {
+      const targetDate = dateStr || todayStr;
+      const busyMap = getBusyMapForDate(targetDate);
+      const summary = getDayOccupancySummary(targetDate);
+      const dict = t();
+      const loc = LOCALE_MAP[currentLang] || "ru-RU";
+
+      const quickContainer = document.getElementById("qQuickDays");
+      quickContainer.innerHTML = "";
+      for (let i = 0; i < 14; i++) {
+        const dStr = dateFromOffset(i);
+        const dObj = new Date(dStr + "T00:00:00");
+        const shortLabel = currentLang === "kk"
+          ? formatKkMonthShortDay(dObj)
+          : dObj.toLocaleDateString(loc, { day: "numeric", month: "short" });
+        const freeCnt = TIME_SLOTS.length - Object.keys(getBusyMapForDate(dStr)).length;
+        const qBtn = document.createElement("button");
+        qBtn.type = "button";
+        qBtn.className = `q-quick-day-btn ${dStr === targetDate ? "selected" : ""}`;
+        qBtn.onclick = () => {
+          qDateInput.value = dStr;
+          applyDayModeFromDate(dStr);
+          syncModalDayAndSlots(dStr);
+          calculate();
+        };
+        qBtn.innerHTML = `
+          <span class="qd-date">${shortLabel}</span>
+          <span class="qd-tag">${freeCnt === 0 ? dict.legendBusy : fillTemplate(dict.dayFreeCount, { free: freeCnt })}</span>
+        `;
+        quickContainer.appendChild(qBtn);
+      }
+
+      const banner = document.getElementById("qDayStatusBanner");
+      banner.classList.toggle("is-full", summary.isFull);
+      document.getElementById("qDayOccupancyText").textContent = summary.bannerText;
+      document.getElementById("qDayTariffBadge").textContent =
+        dayMode === "weekday" ? dict.weekdayBtn : dict.weekendBtn;
+      document.getElementById("qDayBadgeInput").value = summary.statusLabel;
+
+      const slotButtons = document.querySelectorAll("#timeSlots .time-slot-btn");
+      let currentValid = false;
+
+      slotButtons.forEach((btn) => {
+        const slotTime = btn.dataset.time;
+        const isBusy = Boolean(busyMap[slotTime]);
+        const stateEl = btn.querySelector(".ts-state");
+
+        btn.disabled = isBusy;
+        btn.classList.toggle("is-busy", isBusy);
+        if (stateEl) {
+          stateEl.textContent = isBusy ? dict.slotStateBusy : dict.slotStateFree;
+        }
+
+        if (!isBusy && slotTime === selectedTime) {
+          currentValid = true;
+        }
+      });
+
+      if (!currentValid && summary.freeSlots.length > 0) {
+        selectedTime = summary.freeSlots[0];
+      }
+
+      slotButtons.forEach((btn) => {
+        const slotTime = btn.dataset.time;
+        const isBusy = Boolean(busyMap[slotTime]);
+        btn.classList.toggle("active", !isBusy && slotTime === selectedTime);
+      });
+    }
+
+    function renderCalendar() {
+      const strip = document.getElementById("daysStrip");
+      strip.innerHTML = "";
+      const dict = t();
+      const loc = LOCALE_MAP[currentLang] || "ru-RU";
+
+      for (let i = 0; i < 14; i++) {
+        const dStr = dateFromOffset(i);
+        const dObj = new Date(dStr + "T00:00:00");
+        const wk = currentLang === "kk"
+          ? formatKkWeekdayShort(dObj)
+          : dObj.toLocaleDateString(loc, { weekday: "short" });
+        const dayNum = currentLang === "kk"
+          ? formatKkMonthShortDay(dObj)
+          : dObj.toLocaleDateString(loc, { day: "numeric", month: "short" });
+        const busyMap = getBusyMapForDate(dStr);
+        const busyCount = Object.keys(busyMap).length;
+        const freeCount = TIME_SLOTS.length - busyCount;
+
+        let statusText = fillTemplate(dict.dayFreeCount, { free: freeCount });
+        let fullBusyClass = "";
+        if (freeCount === 0) {
+          statusText = dict.dayFullBusy;
+          fullBusyClass = "full-busy";
+        } else if (busyCount > 0) {
+          statusText = fillTemplate(dict.dayPartialBusy, { busy: busyCount, total: TIME_SLOTS.length });
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `day-tile ${dStr === selectedCalDate ? "selected" : ""} ${fullBusyClass}`;
+        btn.onclick = () => {
+          selectedCalDate = dStr;
+          renderCalendar();
+        };
+        btn.innerHTML = `
+          <div class="day-wk">${wk}</div>
+          <div class="day-num">${dayNum}</div>
+          <span class="day-status">${statusText}</span>
+        `;
+        strip.appendChild(btn);
+      }
+
+      const busyForSelected = getBusyMapForDate(selectedCalDate);
+      const freeSlotsCount = TIME_SLOTS.length - Object.keys(busyForSelected).length;
+
+      document.getElementById("calSelectedTitle").textContent =
+        fillTemplate(dict.calSelectedTitle, { date: formatLocalizedDate(selectedCalDate) });
+      document.getElementById("calSelectedSubtitle").textContent =
+        freeSlotsCount > 0
+          ? fillTemplate(dict.calSelectedSubFree, { free: freeSlotsCount, total: TIME_SLOTS.length })
+          : dict.calSelectedSubFull;
+
+      document.getElementById("calBloomHint").textContent =
+        freeSlotsCount > 0
+          ? fillTemplate(dict.calBloomFree, { free: freeSlotsCount })
+          : dict.calBloomFull;
+
+      const slotsGrid = document.getElementById("calSlotsGrid");
+      slotsGrid.innerHTML = "";
+
+      TIME_SLOTS.forEach((slot) => {
+        const busyEntry = busyForSelected[slot];
+        const isBusy = Boolean(busyEntry);
+        const busyLabel = getBusyLabelText(busyEntry);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `cal-slot-card ${isBusy ? "is-busy" : ""}`;
+        if (!isBusy) {
+          card.onclick = () => openBookingQuiz({ date: selectedCalDate, time: slot, step: 1 });
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="cal-slot-time">${slot}</div>
+            <div class="cal-slot-meta">${isBusy ? busyLabel : dict.slotFreeLabel}</div>
+          </div>
+          <span class="slot-badge ${isBusy ? "busy" : "free"}">${isBusy ? dict.slotBadgeBusy : dict.slotBadgeFree}</span>
+        `;
+        slotsGrid.appendChild(card);
+      });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("burgerBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.textContent = isOpen ? "✕" : "☰";
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobileDrawer").classList.remove("open");
+      document.getElementById("burgerBtn").textContent = "☰";
+    }
+
+    function toggleFaq(btnEl) {
+      const item = btnEl.closest(".faq-item");
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("open"));
+      if (!wasOpen) item.classList.add("open");
+    }
+
+    function getBaseCost(pkg, mode) {
+      return mode === "weekday" ? Math.round(pkg.weekendPrice * 0.7) : pkg.weekendPrice;
+    }
+
+    function setDayMode(mode) {
+      dayMode = mode;
+      document.getElementById("modeWeekend").classList.toggle("active", mode === "weekend");
+      document.getElementById("modeWeekday").classList.toggle("active", mode === "weekday");
+      document.getElementById("qModeWeekend").classList.toggle("active", mode === "weekend");
+      document.getElementById("qModeWeekday").classList.toggle("active", mode === "weekday");
+      syncModalDayAndSlots(qDateInput.value);
+      renderPackages();
+      calculate();
+    }
+
+    function selectPackage(id) {
+      selectedPkgId = id;
+      const pkg = PACKAGES.find((p) => p.id === id);
+      if (pkg && guestsCount < pkg.includedKids) {
+        guestsCount = pkg.includedKids;
+      }
+      renderPackages();
+      calculate();
+    }
+
+    function changeKidsCount(delta) {
+      guestsCount = Math.min(50, Math.max(1, guestsCount + delta));
+      calculate();
+    }
+
+    function applyDayModeFromDate(dateStr) {
+      if (!dateStr) return;
+      const d = new Date(dateStr + "T00:00:00").getDay();
+      setDayMode((d === 0 || d === 6) ? "weekend" : "weekday");
+    }
+
+    function selectTimeSlot(btnEl, timeStr) {
+      const busyMap = getBusyMapForDate(qDateInput.value || todayStr);
+      if (busyMap[timeStr]) return;
+      selectedTime = timeStr;
+      syncModalDayAndSlots(qDateInput.value || todayStr);
+      calculate();
+    }
+
+    function openBookingQuiz(options = {}) {
+      closeMobileMenu();
+      if (options.pkgId) {
+        selectPackage(options.pkgId);
+      }
+      if (options.date) {
+        qDateInput.value = options.date;
+        applyDayModeFromDate(options.date);
+      }
+      if (options.time) {
+        selectedTime = options.time;
+      }
+      if (options.zone) {
+        const current = qCommentInput.value.trim();
+        if (!current.includes(options.zone)) {
+          qCommentInput.value = current ? `${current}, ${options.zone}` : options.zone;
+        }
+      }
+      document.getElementById("individualBookingCode").textContent = bookingCode;
+      renderKaspiRequisites();
+      updatePaymentInstructionText();
+      syncModalDayAndSlots(qDateInput.value || todayStr);
+      setQuizStep(options.step || 1);
+      calculate();
+      document.getElementById("quizOverlay").classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeBookingQuiz() {
+      document.getElementById("quizOverlay").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === "quizOverlay") {
+        closeBookingQuiz();
+      }
+    }
+
+    function setQuizStep(step) {
+      currentQuizStep = step;
+      [1, 2, 3, 4].forEach((n) => {
+        document.getElementById(`qStep${n}`).classList.toggle("active", n === step);
+      });
+
+      const dict = t();
+      const meta = dict.stepMeta[step] || dict.stepMeta[1];
+      const avatars = { 1: "Bloom4.jpeg", 2: "Bloom3.jpeg", 3: "Bloom1.jpeg", 4: "Bloom4.jpeg" };
+      const progresses = { 1: "25%", 2: "50%", 3: "75%", 4: "100%" };
+
+      document.getElementById("quizStepBadge").textContent = meta.badge;
+      document.getElementById("quizBloomSpeech").textContent = meta.speech;
+      document.getElementById("quizBloomAvatar").src = avatars[step] || "Bloom4.jpeg";
+      document.getElementById("quizProgressFill").style.width = progresses[step] || "25%";
+
+      const backBtn = document.getElementById("qBackBtn");
+      const nextBtn = document.getElementById("qNextBtn");
+
+      backBtn.style.visibility = step === 1 ? "hidden" : "visible";
+      if (step === 4) {
+        nextBtn.textContent = dict.doneBtn;
+        nextBtn.onclick = closeBookingQuiz;
+      } else {
+        nextBtn.textContent = dict.nextBtn;
+        nextBtn.onclick = nextQuizStep;
+      }
+      renderKaspiRequisites();
+      updatePaymentInstructionText();
+      syncModalDayAndSlots(qDateInput.value || todayStr);
+      calculate();
+    }
+
+    function nextQuizStep() {
+      if (currentQuizStep < 4) {
+        setQuizStep(currentQuizStep + 1);
+      }
+    }
+
+    function prevQuizStep() {
+      if (currentQuizStep > 1) {
+        setQuizStep(currentQuizStep - 1);
+      }
+    }
+
+    function renderPackages() {
+      pkgGrid.innerHTML = "";
+      quizPkgList.innerHTML = "";
+      const dict = t();
+
+      PACKAGES.forEach((pkg) => {
+        const price = getBaseCost(pkg, dayMode);
+        const discountedKid = Math.round(pkg.extraKidPrice * 0.8);
+        const tagText = dict.pkgTags[pkg.id] || "";
+        const features = dict.pkgFeatures[pkg.id] || [];
+
+        const card = document.createElement("div");
+        card.className = `pkg-card ${pkg.id === selectedPkgId ? "active" : ""}`;
+        card.innerHTML = `
+          <img src="${pkg.mascot}" alt="Bloom — ${pkg.name}" class="pkg-bloom-badge" />
+          <div>
+            <div class="pkg-top">
+              <h3>${pkg.name}</h3>
+              <span class="chip">${tagText}</span>
+            </div>
+            <div>
+              <span class="pkg-price">${fmt(price)}</span>
+              ${dayMode === "weekday" ? `<span class="pkg-strike">${fmt(pkg.weekendPrice)}</span>` : ""}
+            </div>
+            <div class="pkg-promo">
+              ${fillTemplate(dict.pkgWeekdayLine, {
+                price: fmt(Math.round(pkg.weekendPrice * 0.7)),
+                kid: fmt(discountedKid)
+              })}
+            </div>
+            <ul class="pkg-features">
+              ${features.map((f) => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+          <button type="button" class="btn-pill" style="width: 100%;" onclick="openBookingQuiz({ pkgId: '${pkg.id}', step: 2 })">
+            ${dict.pkgBookPrefix} ${pkg.name}
+          </button>
+        `;
+        pkgGrid.appendChild(card);
+
+        const qOpt = document.createElement("div");
+        qOpt.className = `q-pkg-option ${pkg.id === selectedPkgId ? "selected" : ""}`;
+        qOpt.onclick = () => selectPackage(pkg.id);
+        qOpt.innerHTML = `
+          <div class="q-pkg-left">
+            <img src="${pkg.mascot}" alt="${pkg.name}" />
+            <div>
+              <div class="q-pkg-title">
+                <span>${pkg.name}</span>
+                <span class="chip">${tagText}</span>
+              </div>
+              <div class="q-pkg-sub">${fillTemplate(dict.pkgUpToKids, { n: pkg.includedKids })} · ${fillTemplate(dict.pkgExtraKidShort, { price: fmt(discountedKid) })}</div>
+            </div>
+          </div>
+          <div class="q-pkg-right">
+            <div class="q-pkg-price">${fmt(price)}</div>
+            ${dayMode === "weekday" ? `<small class="pkg-strike">${fmt(pkg.weekendPrice)}</small>` : ""}
+          </div>
+        `;
+        quizPkgList.appendChild(qOpt);
+      });
+    }
+
+    function updateWhatsAppLink(summaryData) {
+      const dict = t();
+      const wl = dict.waLines;
+      const commentText = qCommentInput.value.trim();
+      const payLabel = dict[{ kaspi: "payKaspi", card: "payCard", cash: "payCash" }[paymentMethod]];
+
+      const lines = [
+        wl.header,
+        fillTemplate(wl.code, { code: bookingCode }),
+        fillTemplate(wl.recipient, { recipient: KASPI_REQUISITES.recipient, phone: KASPI_REQUISITES.phone }),
+        fillTemplate(wl.pkg, { pkg: summaryData.pkgName, day: summaryData.dayLabel }),
+        fillTemplate(wl.dt, { dt: summaryData.dateTimeText }),
+        fillTemplate(wl.kids, { kids: guestsCount }),
+        fillTemplate(wl.contact, { contact: summaryData.contactText }),
+        fillTemplate(wl.pay, { pay: payLabel }),
+        fillTemplate(wl.dep, { dep: fmt(summaryData.deposit20), total: fmt(summaryData.total) }),
+        commentText ? fillTemplate(wl.comment, { comment: commentText }) : "",
+        wl.footer
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${MANAGER_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
+      document.getElementById("whatsappManagerLink").href = url;
+    }
+
+    function calculate() {
+      const dict = t();
+      const pkg = PACKAGES.find((p) => p.id === selectedPkgId) || PACKAGES[0];
+      const baseCost = getBaseCost(pkg, dayMode);
+
+      const extraKids = Math.max(0, guestsCount - pkg.includedKids);
+      const discountedKidPrice = Math.round(pkg.extraKidPrice * 0.8);
+      const extraKidsCost = extraKids * discountedKidPrice;
+
+      let addonsCost = 0;
+      if (qAddonPizza.checked) addonsCost += Number(qAddonPizza.dataset.price);
+      if (qAddonAnimator.checked) addonsCost += Number(qAddonAnimator.dataset.price);
+      if (qAddonAdults.checked) addonsCost += Number(qAddonAdults.dataset.price);
+
+      const total = baseCost + extraKidsCost + addonsCost;
+      const deposit20 = Math.round(total * 0.2);
+      const remainder80 = total - deposit20;
+
+      const dayLabel = dayMode === "weekday" ? dict.weekdayBtn : dict.weekendBtn;
+      const occ = getDayOccupancySummary(qDateInput.value || todayStr);
+
+      const childName = qChildNameInput.value.trim();
+      const childYear = qChildYearInput.value.trim();
+      const parentPhone = qParentPhoneInput.value.trim();
+
+      let childPart = childName || dict.guestNameMissing;
+      if (childYear) {
+        const parsedYear = Number(childYear);
+        const age = nowObj.getFullYear() - parsedYear;
+        childPart = (age > 0 && age < 25)
+          ? fillTemplate(dict.childAgeFmt, { name: childPart, year: childYear, age })
+          : fillTemplate(dict.childYearFmt, { name: childPart, year: childYear });
+      }
+      const phoneStr = parentPhone ? fillTemplate(dict.phoneFmt, { phone: parentPhone }) : fillTemplate(dict.phoneFmt, { phone: dict.phoneMissing });
+      const contactText = `${childPart} · ${phoneStr}`;
+
+      const dateTimeText = occ.isFull
+        ? fillTemplate(dict.dateFullFmt, { date: qDateInput.value })
+        : fillTemplate(dict.dateSlotFmt, { date: qDateInput.value, time: selectedTime, status: occ.statusLabel });
+
+      const payLabel = dict[{ kaspi: "payKaspi", card: "payCard", cash: "payCash" }[paymentMethod]];
+
+      document.getElementById("qKidsCount").textContent = guestsCount;
+      document.getElementById("qKidsHint").textContent = fillTemplate(dict.kidsHint, {
+        pkg: pkg.name,
+        n: pkg.includedKids,
+        price: fmt(discountedKidPrice)
+      });
+
+      document.getElementById("rGuestContactSummary").textContent = contactText;
+      document.getElementById("rPkgSummary").textContent = `${pkg.name} · ${dayLabel} · ${payLabel}`;
+      document.getElementById("rDateTimeSummary").textContent = dateTimeText;
+      document.getElementById("rSubtotalPrice").textContent = fmt(total);
+      document.getElementById("rDepositPrice").textContent = fmt(deposit20);
+      document.getElementById("rRemainderPrice").textContent = fmt(remainder80);
+      document.getElementById("rTotalPrice").textContent = fmt(total);
+
+      const savedKids = extraKids * (pkg.extraKidPrice - discountedKidPrice);
+      const savedDay = dayMode === "weekday" ? (pkg.weekendPrice - baseCost) : 0;
+      const totalSaved = savedKids + savedDay;
+
+      document.getElementById("rBenefitNote").textContent =
+        fillTemplate(dict.benefitLine, { code: bookingCode, recipient: KASPI_REQUISITES.recipient }) +
+        (totalSaved > 0 ? fillTemplate(dict.benefitSaved, { saved: fmt(totalSaved) }) : "");
+
+      const preLabel = fillTemplate(dict.prepaymentShort, { pkg: pkg.name });
+      document.getElementById("qFooterSub").textContent = preLabel;
+      document.getElementById("qFooterTotal").textContent = fmt(deposit20);
+      document.getElementById("mStickyLabel").textContent = preLabel;
+      document.getElementById("mStickyTotal").textContent = fmt(deposit20);
+
+      updateWhatsAppLink({
+        pkgName: pkg.name,
+        dayLabel,
+        dateTimeText,
+        contactText,
+        deposit20,
+        total
+      });
+    }
+
+    qDateInput.addEventListener("change", () => {
+      applyDayModeFromDate(qDateInput.value);
+      syncModalDayAndSlots(qDateInput.value);
+      calculate();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeBookingQuiz();
+    });
+
+    qDateInput.min = todayStr;
+    qDateInput.value = todayStr;
+
+    renderKaspiRequisites();
+    applyDayModeFromDate(todayStr);
+    setLanguage("kk");
+  </script>
+</body>
+</html>
